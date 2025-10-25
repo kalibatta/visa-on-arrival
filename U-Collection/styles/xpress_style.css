@@ -1,0 +1,274 @@
+            .XpressPay label.labels, select.labels { 
+                display:block;
+                vertical-align: middle;
+                font-family: helveticaneue, Helvetica, Liberation Sans, Arial, sans-serif;
+                font-size: 1.1em;
+                font-style: normal;
+                font-variant: normal;
+                font-weight: normal;
+                text-align: right;
+                color: black;
+                white-space: nowrap;
+              }
+            .XpressPay input.text { margin-bottom:12px; width:95%; padding: .4em; }
+
+            .XpressPay fieldset { padding:0; border:0; margin-top:0; }
+            .XpressPay h1 { font-size: 1.2em; margin: .6em 0; }
+            .div-top{ 
+                font-family: helveticaneue, Helvetica, Liberation Sans, Arial, sans-serif;
+                font-size: 15pt;
+                font-style: normal;
+                font-variant: normal;
+                font-weight: bold;
+                vertical-align: middle;
+                color: #001B54;
+                white-space: wrap;
+              }
+            .div-line { background-color: #001B54; height: 3px; padding: 0}
+            .XpressPay div.header{
+                font-family: helveticaneue, Helvetica, Liberation Sans, Arial, sans-serif;
+                font-size: 13pt;
+                font-style: normal;
+                font-variant: normal;
+                font-weight: normal;
+                vertical-align: middle;
+                text-align: left;
+                color: white;
+                background-color: #7B83A9;
+                padding-left: 7px;
+              }
+            .XpressPay td.buttons, td.area {
+                  text-align: right;
+}
+           .XpressPay img.wp-smiley,
+            .XpressPay img.emoji {
+                display: inline !important;
+                border: none !important;
+                box-shadow: none !important;
+                height: 1em !important;
+                width: 1em !important;
+                margin: 0 .07em !important;
+                vertical-align: -0.1em !important;
+                background: none !important;
+                padding: 0 !important;
+            }
+
+.arrow_box {
+                position: relative;                
+                height: 40px;
+                text-align: center;
+                padding: 8px
+            }
+            .arrow_box:after, .arrow_box:before {
+                left: 100%;
+                top: 50%;
+                border: solid transparent;
+                content: " ";
+                height: 0;
+                width: 0;
+                position: absolute;
+                pointer-events: none;
+            }
+
+            .arrow_box:after {
+                /*border-color: rgba(136, 183, 213, 0);*/
+                border-width: 20px;
+                margin-top: -20px;
+            }
+            .arrow_box:before {
+                /*border-color: rgba(194, 225, 245, 0);*/
+                border-left-color: white;
+                border-width: 30px;
+                margin-top: -30px;
+            }
+
+.top-img {
+    height: 40px;
+}
+
+.foot {
+    /*position: fixed; 
+    bottom:0%;
+    height: 250px;*/
+    padding-bottom: 10%;
+    width: 100%;
+    background-image: url(img/xpress_base.jpg);
+    /*background-size: auto 100%;*/
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #001C54;
+}
+
+.foot_reciept {
+    /*position: fixed; 
+    bottom:0%;
+    height: 250px;*/
+    padding-bottom: 13%;
+    width: 100%;
+    background-image: url(img/footer_img.png);
+    /*background-size: auto 100%;*/
+    background-repeat: no-repeat;    
+    background-position: center;
+    background-color: #001C54;
+}
+
+.xpresspayR {
+    width: 10em;    
+    height: 3em;
+}
+.xpresspayRURA {
+    /*width: 300px;*/    
+    height: 80px;
+}
+.xpresspayRx {
+    /*width: 300px;*/    
+    height: 60px;
+}
+
+.xpresspay {
+    padding: 1em;
+}
+
+.details {
+    padding-left: 0em;
+    padding-right: 0em;
+}
+
+.content {
+    width: 100%;
+    padding-top: 5px;
+    padding-bottom: 8px
+}
+
+.info {
+    
+}
+
+.cust_info {
+    background: #00ADEF;
+}
+.cust_info:after{
+    border-left-color: #00ADEF;
+}
+
+.inactive {
+    background: grey;
+}
+.inactive:after{
+    border-left-color: grey;
+}
+
+.incomplete {
+    background: #EB2227;
+}
+.incomplete:after{
+    border-left-color: #EB2227;
+}
+
+
+.processing {
+    background: #FBAF3F;
+}
+
+.processing:after {
+    border-left-color: #FBAF3F;
+}
+
+.completed {
+    background: #38B449;
+    position: relative;                
+    height: 40px;
+    text-align: center;
+    padding: 8px;
+}
+
+.inactive_completed {
+    background: grey;
+    position: relative;                
+    height: 40px;
+    text-align: center;
+    padding: 8px;
+}
+
+/*.completed:after {
+    border-left-color: #38B449;
+}*/
+
+.bar {
+    width: 33%;
+    font-size: 15pt;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: normal;
+    vertical-align: middle;
+    color: #ffffff;
+    white-space: nowrap; 
+}
+
+.Progress {
+    padding-top: 7px;
+    padding-bottom: 3.5px;
+    padding-left: 3em;
+    padding-right: 3em;
+    margin-top: 5px;
+}
+
+.SlidePadding {
+    padding-top: 7px;
+    padding-bottom: 3.5px;
+    padding-left: 3em;
+    padding-right: 3em;
+}
+
+tr {
+    
+}
+
+label {
+    padding-right: 7px;
+}
+
+
+
+.social_follow {
+    position: relative;
+    /*left: 80%;*/
+    height: 10px;
+    margin-top: 10px;
+    z-index: 1;
+}
+
+.social_icon {
+   height: 30px;
+    width: 30px;
+    margin: 5px;
+}
+
+.successPage {
+    height: 150px;
+    width: auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.follow {
+    font-size: 12pt;
+    font-weight: normal;
+    color: white;
+}
+.finGrid          { width: 100%; background: #ffffff; color: #ffffff; margin: 5px 0 10px 0; border: solid 1px #525252; border-collapse:collapse; }
+.finGrid h3       { margin-top:15px; font-size: 1.3em; text-transform: uppercase; text-align: center; color: #0b3f62; background:#ffffff; }
+.finGrid td       { font-size:11px; padding: 2px; border: solid 1px #C1C1C1; color: #372222; }
+.finGrid td a     { color: #104e8b; font-weight: bold; font-variant: small-caps }
+.finGrid th       { padding: 3px 2px; color: #ffffff; background: #A1B0CB; border: solid 1px #525252; font-size:12px; text-transform: uppercase; text-align: left }
+.finGrid th a     { color: #ffffff; text-decoration: none; }
+.finGrid a        { color: #ffffff; text-decoration: underline; }
+.finGrid .alt     { background: #eeeeee; }
+.finGrid .hdr     { background: #0b3f62; }
+.finGrid .pgr     { background: #0b3f62; text-align: center; }
+.finGrid .pgr td  { padding: 3px; border: 0; font-weight: bold; font-size: 12px; text-align: center; width:10px; color: #3F1308 }
+.finGrid .pgr a   { color: #ffffff; text-decoration:none; text-decoration: underline; }
+.finGrid .pgr table{ clear: both; margin: 2px auto; text-align: center; width: 10px;}
+.finGrid .pgr a:hover{ color: #3F1308; text-decoration: none; }
+.finGrid tr:not(:last-child):hover{background-color: #E8F5B9;}

@@ -1,0 +1,6 @@
+﻿body { font-size: small; font-family: Cambria, "Segoe UI", Garamond; color: #000055; text-align: left; background: #eeeeee; }
+input[type="text"],input[type="password"] { border: 1px solid #aaa;color: #555;width: 220px;background: #fff; }
+input[type="button"],input[type="submit"],input[type="reset"] { border: 1px solid #aaa;color: #fff;width: 100px;background: #0b3f62; padding: 4px; }
+#logind  { width: 400px; height: 180px; margin: 200px auto; clear: both; border: 1px solid #0b3f62; color: #900020; }
+#logind .title{ height:32px; background: #0b3f62; color:#fff; text-align: center; font: 1.6em bold; text-transform: uppercase; vertical-align:middle; }
+#logind .content{ text-transform: capitalize; vertical-align:middle; padding: 1px 10px; padding-left: 45px; }

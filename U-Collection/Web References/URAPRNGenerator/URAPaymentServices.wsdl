@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="URAPaymentServices" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://196.10.228.48/MDAPaymentService/PaymentServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://196.10.228.48/MDAPaymentService/PaymentServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://196.10.228.48/MDAPaymentService/PaymentServices.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/URAPaymentGateway.DataContracts" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IPaymentService_GetTaxHeadAssessmentAmount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTaxHeadAssessmentAmount" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetTaxHeadAssessmentAmount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTaxHeadAssessmentAmountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetAssessmentAmount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssessmentAmount" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetAssessmentAmount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssessmentAmountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckStampDutyStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckStampDutyStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckStampDutyStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckStampDutyStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckPRNStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPRNStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckPRNStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPRNStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRN_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRN" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRNAIMS_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRNAIMS" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRNAIMS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRNAIMSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetEPSPRN_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEPSPRN" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetEPSPRN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEPSPRNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetEpsTicketDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEpsTicketDetail" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetEpsTicketDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEpsTicketDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckPRNStatusPython_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPRNStatusPython" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckPRNStatusPython_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckPRNStatusPythonResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetURABankAccountDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetURABankAccountDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetURABankAccountDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetURABankAccountDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetClientRegistration_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClientRegistration" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetClientRegistration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClientRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRN_Foreign_Currency_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRN_Foreign_Currency" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetPRN_Foreign_Currency_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPRN_Foreign_CurrencyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckTaxClearanceStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckTaxClearanceStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_CheckTaxClearanceStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckTaxClearanceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetTaxHeadCodeDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTaxHeadCodeDetail" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetTaxHeadCodeDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTaxHeadCodeDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_ValidateStampDutyPaperNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateStampDutyPaperNumber" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_ValidateStampDutyPaperNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateStampDutyPaperNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetAddressData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAddressData" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentService_GetAddressData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAddressDataResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IPaymentService">
+    <wsdl:operation name="GetTaxHeadAssessmentAmount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetTaxHeadAssessmentAmount" message="tns:IPaymentService_GetTaxHeadAssessmentAmount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetTaxHeadAssessmentAmountResponse" message="tns:IPaymentService_GetTaxHeadAssessmentAmount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssessmentAmount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetAssessmentAmount" message="tns:IPaymentService_GetAssessmentAmount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetAssessmentAmountResponse" message="tns:IPaymentService_GetAssessmentAmount_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckStampDutyStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/CheckStampDutyStatus" message="tns:IPaymentService_CheckStampDutyStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/CheckStampDutyStatusResponse" message="tns:IPaymentService_CheckStampDutyStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPRNStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/CheckPRNStatus" message="tns:IPaymentService_CheckPRNStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/CheckPRNStatusResponse" message="tns:IPaymentService_CheckPRNStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPRN">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetPRN" message="tns:IPaymentService_GetPRN_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetPRNResponse" message="tns:IPaymentService_GetPRN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPRNAIMS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetPRNAIMS" message="tns:IPaymentService_GetPRNAIMS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetPRNAIMSResponse" message="tns:IPaymentService_GetPRNAIMS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEPSPRN">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetEPSPRN" message="tns:IPaymentService_GetEPSPRN_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetEPSPRNResponse" message="tns:IPaymentService_GetEPSPRN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEpsTicketDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetEpsTicketDetail" message="tns:IPaymentService_GetEpsTicketDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetEpsTicketDetailResponse" message="tns:IPaymentService_GetEpsTicketDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckPRNStatusPython">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/CheckPRNStatusPython" message="tns:IPaymentService_CheckPRNStatusPython_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/CheckPRNStatusPythonResponse" message="tns:IPaymentService_CheckPRNStatusPython_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetURABankAccountDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetURABankAccountDetails" message="tns:IPaymentService_GetURABankAccountDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetURABankAccountDetailsResponse" message="tns:IPaymentService_GetURABankAccountDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClientRegistration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetClientRegistration" message="tns:IPaymentService_GetClientRegistration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetClientRegistrationResponse" message="tns:IPaymentService_GetClientRegistration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPRN_Foreign_Currency">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetPRN_Foreign_Currency" message="tns:IPaymentService_GetPRN_Foreign_Currency_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetPRN_Foreign_CurrencyResponse" message="tns:IPaymentService_GetPRN_Foreign_Currency_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckTaxClearanceStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/CheckTaxClearanceStatus" message="tns:IPaymentService_CheckTaxClearanceStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/CheckTaxClearanceStatusResponse" message="tns:IPaymentService_CheckTaxClearanceStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTaxHeadCodeDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetTaxHeadCodeDetail" message="tns:IPaymentService_GetTaxHeadCodeDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetTaxHeadCodeDetailResponse" message="tns:IPaymentService_GetTaxHeadCodeDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateStampDutyPaperNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/ValidateStampDutyPaperNumber" message="tns:IPaymentService_ValidateStampDutyPaperNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/ValidateStampDutyPaperNumberResponse" message="tns:IPaymentService_ValidateStampDutyPaperNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAddressData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentService/GetAddressData" message="tns:IPaymentService_GetAddressData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentService/GetAddressDataResponse" message="tns:IPaymentService_GetAddressData_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IPaymentService" type="tns:IPaymentService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetTaxHeadAssessmentAmount">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetTaxHeadAssessmentAmount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssessmentAmount">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetAssessmentAmount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckStampDutyStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/CheckStampDutyStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPRNStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/CheckPRNStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPRN">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetPRN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPRNAIMS">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetPRNAIMS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEPSPRN">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetEPSPRN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEpsTicketDetail">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetEpsTicketDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckPRNStatusPython">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/CheckPRNStatusPython" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetURABankAccountDetails">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetURABankAccountDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetClientRegistration">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetClientRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPRN_Foreign_Currency">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetPRN_Foreign_Currency" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckTaxClearanceStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/CheckTaxClearanceStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTaxHeadCodeDetail">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetTaxHeadCodeDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateStampDutyPaperNumber">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/ValidateStampDutyPaperNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAddressData">
+      <soap:operation soapAction="http://tempuri.org/IPaymentService/GetAddressData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="URAPaymentServices">
+    <wsdl:port name="BasicHttpBinding_IPaymentService" binding="tns:BasicHttpBinding_IPaymentService">
+      <soap:address location="http://196.10.228.48/MDAPaymentService/PaymentServices.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

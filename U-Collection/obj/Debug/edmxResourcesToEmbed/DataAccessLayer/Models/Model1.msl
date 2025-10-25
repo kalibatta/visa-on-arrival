@@ -1,0 +1,1452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="EPAYMENTModelStoreContainer" CdmEntityContainer="EPAYMENTEntities">
+    <FunctionImportMapping FunctionImportName="POST_TRANSACTIONS" FunctionName="EPAYMENTModel.Store.POST_TRANSACTIONS" />
+    <FunctionImportMapping FunctionImportName="RANDOM" FunctionName="EPAYMENTModel.Store.RANDOM" />
+    <FunctionImportMapping FunctionImportName="SP_CHANGEUSERPASS" FunctionName="EPAYMENTModel.Store.SP_CHANGEUSERPASS" />
+    <FunctionImportMapping FunctionImportName="SP_NEXTPROCESSINGDAY" FunctionName="EPAYMENTModel.Store.SP_NEXTPROCESSINGDAY" />
+    <FunctionImportMapping FunctionImportName="SP_RUNEOD" FunctionName="EPAYMENTModel.Store.SP_RUNEOD" />
+    <FunctionImportMapping FunctionImportName="SP_SET_PROCESSINGDATE" FunctionName="EPAYMENTModel.Store.SP_SET_PROCESSINGDATE" />
+    <EntitySetMapping Name="ACCESSRIGHT">
+      <EntityTypeMapping TypeName="EPAYMENTModel.ACCESSRIGHT">
+        <MappingFragment StoreEntitySet="ACCESSRIGHT">
+          <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+          <ScalarProperty Name="MENUID" ColumnName="MENUID" />
+          <ScalarProperty Name="PROFILEID" ColumnName="PROFILEID" />
+          <ScalarProperty Name="ACCESSRIGHTID" ColumnName="ACCESSRIGHTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AUDITTRAIL">
+      <EntityTypeMapping TypeName="EPAYMENTModel.AUDITTRAIL">
+        <MappingFragment StoreEntitySet="AUDITTRAIL">
+          <ScalarProperty Name="SYSTDATE" ColumnName="SYSTDATE" />
+          <ScalarProperty Name="HASHCODE" ColumnName="HASHCODE" />
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="WORKSTATION" ColumnName="WORKSTATION" />
+          <ScalarProperty Name="IPADDRESS" ColumnName="IPADDRESS" />
+          <ScalarProperty Name="WINDOWSUSER" ColumnName="WINDOWSUSER" />
+          <ScalarProperty Name="AUDITDATE" ColumnName="AUDITDATE" />
+          <ScalarProperty Name="AUDITACTION" ColumnName="AUDITACTION" />
+          <ScalarProperty Name="MODULENAME" ColumnName="MODULENAME" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="AUDITID" ColumnName="AUDITID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BANK">
+      <EntityTypeMapping TypeName="EPAYMENTModel.BANK">
+        <MappingFragment StoreEntitySet="BANK">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+          <ScalarProperty Name="BANKABBREV" ColumnName="BANKABBREV" />
+          <ScalarProperty Name="BANKNAME" ColumnName="BANKNAME" />
+          <ScalarProperty Name="BANKCODE" ColumnName="BANKCODE" />
+          <ScalarProperty Name="BANKID" ColumnName="BANKID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="COMMISSION">
+      <EntityTypeMapping TypeName="EPAYMENTModel.COMMISSION">
+        <MappingFragment StoreEntitySet="COMMISSION">
+          <ScalarProperty Name="AUTHDATE" ColumnName="AUTHDATE" />
+          <ScalarProperty Name="BACKUPDATE" ColumnName="BACKUPDATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CRBRANCH" ColumnName="CRBRANCH" />
+          <ScalarProperty Name="CRACCOUNT" ColumnName="CRACCOUNT" />
+          <ScalarProperty Name="DRBRANCH" ColumnName="DRBRANCH" />
+          <ScalarProperty Name="DRACCOUNT" ColumnName="DRACCOUNT" />
+          <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="COMMISSIONID" ColumnName="COMMISSIONID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EODTABLE">
+      <EntityTypeMapping TypeName="EPAYMENTModel.EODTABLE">
+        <MappingFragment StoreEntitySet="EODTABLE">
+          <ScalarProperty Name="FILTERCLAUSE" ColumnName="FILTERCLAUSE" />
+          <ScalarProperty Name="ARCHIVECOLUMNS" ColumnName="ARCHIVECOLUMNS" />
+          <ScalarProperty Name="ARCHTABLENAME" ColumnName="ARCHTABLENAME" />
+          <ScalarProperty Name="LIVETABLENAME" ColumnName="LIVETABLENAME" />
+          <ScalarProperty Name="EODTABLEID" ColumnName="EODTABLEID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GENERALPARAM">
+      <EntityTypeMapping TypeName="EPAYMENTModel.GENERALPARAM">
+        <MappingFragment StoreEntitySet="GENERALPARAM">
+          <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+          <ScalarProperty Name="ITEMVALUE" ColumnName="ITEMVALUE" />
+          <ScalarProperty Name="ITEMKEY" ColumnName="ITEMKEY" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IMPORTED_FILE">
+      <EntityTypeMapping TypeName="EPAYMENTModel.IMPORTED_FILE">
+        <MappingFragment StoreEntitySet="IMPORTED_FILE">
+          <ScalarProperty Name="REJECTAMOUNT" ColumnName="REJECTAMOUNT" />
+          <ScalarProperty Name="NOOFREJECTS" ColumnName="NOOFREJECTS" />
+          <ScalarProperty Name="TOTALAMOUNT" ColumnName="TOTALAMOUNT" />
+          <ScalarProperty Name="NOOFRECORDS" ColumnName="NOOFRECORDS" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="IMPORTDATE" ColumnName="IMPORTDATE" />
+          <ScalarProperty Name="FILESIZE" ColumnName="FILESIZE" />
+          <ScalarProperty Name="FULLPATH" ColumnName="FULLPATH" />
+          <ScalarProperty Name="IMPORTED_FILENAME" ColumnName="IMPORTED_FILENAME" />
+          <ScalarProperty Name="IMPORTED_FILEID" ColumnName="IMPORTED_FILEID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MENU">
+      <EntityTypeMapping TypeName="EPAYMENTModel.MENU">
+        <MappingFragment StoreEntitySet="MENU">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="FUNCTIONAL" ColumnName="FUNCTIONAL" />
+          <ScalarProperty Name="MAINMENU" ColumnName="MAINMENU" />
+          <ScalarProperty Name="MENULEVEL" ColumnName="MENULEVEL" />
+          <ScalarProperty Name="MENUCATEGORYID" ColumnName="MENUCATEGORYID" />
+          <ScalarProperty Name="MENUURL" ColumnName="MENUURL" />
+          <ScalarProperty Name="MENUNAME" ColumnName="MENUNAME" />
+          <ScalarProperty Name="MENUCODE" ColumnName="MENUCODE" />
+          <ScalarProperty Name="MENUID" ColumnName="MENUID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MENUCATEGORY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.MENUCATEGORY">
+        <MappingFragment StoreEntitySet="MENUCATEGORY">
+          <ScalarProperty Name="MENUCATEGORYNAME" ColumnName="MENUCATEGORYNAME" />
+          <ScalarProperty Name="MENUCATEGORYID" ColumnName="MENUCATEGORYID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NOTIFICATIONS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.NOTIFICATIONS">
+        <MappingFragment StoreEntitySet="NOTIFICATIONS">
+          <ScalarProperty Name="PRINTABLE" ColumnName="PRINTABLE" />
+          <ScalarProperty Name="MODIFIED" ColumnName="MODIFIED" />
+          <ScalarProperty Name="CREATED" ColumnName="CREATED" />
+          <ScalarProperty Name="RECIEVED" ColumnName="RECIEVED" />
+          <ScalarProperty Name="SENT" ColumnName="SENT" />
+          <ScalarProperty Name="BROADCAST" ColumnName="BROADCAST" />
+          <ScalarProperty Name="UTILITY" ColumnName="UTILITY" />
+          <ScalarProperty Name="NARRATION" ColumnName="NARRATION" />
+          <ScalarProperty Name="DEBITED" ColumnName="DEBITED" />
+          <ScalarProperty Name="PAID" ColumnName="PAID" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="CUSTOMERID" ColumnName="CUSTOMERID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PASSWORDLIST">
+      <EntityTypeMapping TypeName="EPAYMENTModel.PASSWORDLIST">
+        <MappingFragment StoreEntitySet="PASSWORDLIST">
+          <ScalarProperty Name="CHANGEDATE" ColumnName="CHANGEDATE" />
+          <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="PASSWORDLISTID" ColumnName="PASSWORDLISTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAYMENTTYPES">
+      <EntityTypeMapping TypeName="EPAYMENTModel.PAYMENTTYPES">
+        <MappingFragment StoreEntitySet="PAYMENTTYPES">
+          <ScalarProperty Name="TYPE" ColumnName="TYPE" />
+          <ScalarProperty Name="CODE" ColumnName="CODE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PROFILE">
+      <EntityTypeMapping TypeName="EPAYMENTModel.PROFILE">
+        <MappingFragment StoreEntitySet="PROFILE">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="PROFILEDESC" ColumnName="PROFILEDESC" />
+          <ScalarProperty Name="PROFILENAME" ColumnName="PROFILENAME" />
+          <ScalarProperty Name="PROFILECODE" ColumnName="PROFILECODE" />
+          <ScalarProperty Name="PROFILEID" ColumnName="PROFILEID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="REPORT">
+      <EntityTypeMapping TypeName="EPAYMENTModel.REPORT">
+        <MappingFragment StoreEntitySet="REPORT">
+          <ScalarProperty Name="FUNCTIONAL" ColumnName="FUNCTIONAL" />
+          <ScalarProperty Name="REPORTFILENAME" ColumnName="REPORTFILENAME" />
+          <ScalarProperty Name="REPORTFILTER" ColumnName="REPORTFILTER" />
+          <ScalarProperty Name="DISPLAYFIELDS" ColumnName="DISPLAYFIELDS" />
+          <ScalarProperty Name="GROUPFIELD" ColumnName="GROUPFIELD" />
+          <ScalarProperty Name="REPORTTYPE" ColumnName="REPORTTYPE" />
+          <ScalarProperty Name="REPORTVIEW" ColumnName="REPORTVIEW" />
+          <ScalarProperty Name="REPORTNAME" ColumnName="REPORTNAME" />
+          <ScalarProperty Name="REPORTID" ColumnName="REPORTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SECURITYPARAM">
+      <EntityTypeMapping TypeName="EPAYMENTModel.SECURITYPARAM">
+        <MappingFragment StoreEntitySet="SECURITYPARAM">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="PARAMDESC" ColumnName="PARAMDESC" />
+          <ScalarProperty Name="PARAMVALUE" ColumnName="PARAMVALUE" />
+          <ScalarProperty Name="PARAMNAME" ColumnName="PARAMNAME" />
+          <ScalarProperty Name="SECURITYPARAMID" ColumnName="SECURITYPARAMID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="STATUS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.STATUS">
+        <MappingFragment StoreEntitySet="STATUS">
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SYSCONGFIG">
+      <EntityTypeMapping TypeName="EPAYMENTModel.SYSCONGFIG">
+        <MappingFragment StoreEntitySet="SYSCONGFIG">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="SYSCONFIGDESC" ColumnName="SYSCONFIGDESC" />
+          <ScalarProperty Name="SYSCONFIGVALUE" ColumnName="SYSCONFIGVALUE" />
+          <ScalarProperty Name="SYSCONFIGNAME" ColumnName="SYSCONFIGNAME" />
+          <ScalarProperty Name="SYSCONGFIGID" ColumnName="SYSCONGFIGID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TOKENS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.TOKENS">
+        <MappingFragment StoreEntitySet="TOKENS">
+          <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+          <ScalarProperty Name="StatusDesc" ColumnName="StatusDesc" />
+          <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+          <ScalarProperty Name="PrepaidToken" ColumnName="PrepaidToken" />
+          <ScalarProperty Name="TotalAmount" ColumnName="TotalAmount" />
+          <ScalarProperty Name="Fuel" ColumnName="Fuel" />
+          <ScalarProperty Name="FX" ColumnName="FX" />
+          <ScalarProperty Name="Tax" ColumnName="Tax" />
+          <ScalarProperty Name="Inflation" ColumnName="Inflation" />
+          <ScalarProperty Name="TokenValue" ColumnName="TokenValue" />
+          <ScalarProperty Name="Units" ColumnName="Units" />
+          <ScalarProperty Name="MeterNumber" ColumnName="MeterNumber" />
+          <ScalarProperty Name="DebtRecovery" ColumnName="DebtRecovery" />
+          <ScalarProperty Name="PayAccount" ColumnName="PayAccount" />
+          <ScalarProperty Name="ReceiptNo" ColumnName="ReceiptNo" />
+          <ScalarProperty Name="ReferenceNumber" ColumnName="ReferenceNumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EODSUMMARY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.EODSUMMARY">
+        <MappingFragment StoreEntitySet="EODSUMMARY">
+          <ScalarProperty Name="ERRORCODE" ColumnName="ERRORCODE" />
+          <ScalarProperty Name="ERRORMESSAGE" ColumnName="ERRORMESSAGE" />
+          <ScalarProperty Name="TABLENAME" ColumnName="TABLENAME" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NWSC_AREAS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.NWSC_AREAS">
+        <MappingFragment StoreEntitySet="NWSC_AREAS">
+          <ScalarProperty Name="AREANAME" ColumnName="AREANAME" />
+          <ScalarProperty Name="COMPANY" ColumnName="COMPANY" />
+          <ScalarProperty Name="AREAID" ColumnName="AREAID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAYMENTOPTION">
+      <EntityTypeMapping TypeName="EPAYMENTModel.PAYMENTOPTION">
+        <MappingFragment StoreEntitySet="PAYMENTOPTION">
+          <ScalarProperty Name="OPTION" ColumnName="OPTION" />
+          <ScalarProperty Name="CODE" ColumnName="CODE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UPLOADSUMMARY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.UPLOADSUMMARY">
+        <MappingFragment StoreEntitySet="UPLOADSUMMARY">
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="MESSAGE" ColumnName="MESSAGE" />
+          <ScalarProperty Name="TRANREF" ColumnName="TRANREF" />
+          <ScalarProperty Name="UPLOADID" ColumnName="UPLOADID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HOLIDAY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.HOLIDAY">
+        <MappingFragment StoreEntitySet="HOLIDAY">
+          <ScalarProperty Name="SYSDATE" ColumnName="SYSDATE" />
+          <ScalarProperty Name="CHECKERDATE" ColumnName="CHECKERDATE" />
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="CHECKERID" ColumnName="CHECKERID" />
+          <ScalarProperty Name="MAKERID" ColumnName="MAKERID" />
+          <ScalarProperty Name="RECURRENT" ColumnName="RECURRENT" />
+          <ScalarProperty Name="FCYHOLIDAY" ColumnName="FCYHOLIDAY" />
+          <ScalarProperty Name="LCYHOLIDAY" ColumnName="LCYHOLIDAY" />
+          <ScalarProperty Name="HOLIDAYDATE" ColumnName="HOLIDAYDATE" />
+          <ScalarProperty Name="HOLIDAYNAME" ColumnName="HOLIDAYNAME" />
+          <ScalarProperty Name="HOLIDAYID" ColumnName="HOLIDAYID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CURRENCY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.CURRENCY">
+        <MappingFragment StoreEntitySet="CURRENCY">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="ROUNDCENTS" ColumnName="ROUNDCENTS" />
+          <ScalarProperty Name="EXCHANGERATE" ColumnName="EXCHANGERATE" />
+          <ScalarProperty Name="VALUECAP" ColumnName="VALUECAP" />
+          <ScalarProperty Name="ISOCODE" ColumnName="ISOCODE" />
+          <ScalarProperty Name="UPLOADCODE" ColumnName="UPLOADCODE" />
+          <ScalarProperty Name="CURRENCYNAME" ColumnName="CURRENCYNAME" />
+          <ScalarProperty Name="CURRENCYCODE" ColumnName="CURRENCYCODE" />
+          <ScalarProperty Name="CURRENCYID" ColumnName="CURRENCYID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UPLOADPARAM">
+      <EntityTypeMapping TypeName="EPAYMENTModel.UPLOADPARAM">
+        <MappingFragment StoreEntitySet="UPLOADPARAM">
+          <ScalarProperty Name="COMM_ACCOUNT_PW" ColumnName="COMM_ACCOUNT_PW" />
+          <ScalarProperty Name="COMM_ACCOUNT_LG" ColumnName="COMM_ACCOUNT_LG" />
+          <ScalarProperty Name="COMM_ACCOUNT_NWSC" ColumnName="COMM_ACCOUNT_NWSC" />
+          <ScalarProperty Name="COMM_ACCOUNT_UMEME" ColumnName="COMM_ACCOUNT_UMEME" />
+          <ScalarProperty Name="COMM_ACCOUNT_NSSF" ColumnName="COMM_ACCOUNT_NSSF" />
+          <ScalarProperty Name="COMM_ACCOUNT_KCCA" ColumnName="COMM_ACCOUNT_KCCA" />
+          <ScalarProperty Name="COMM_ACCOUNT_URA" ColumnName="COMM_ACCOUNT_URA" />
+          <ScalarProperty Name="CLEARING_ACCOUNT" ColumnName="CLEARING_ACCOUNT" />
+          <ScalarProperty Name="SOLID" ColumnName="SOLID" />
+          <ScalarProperty Name="CURRENCYID" ColumnName="CURRENCYID" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="UPLOADPARAMID" ColumnName="UPLOADPARAMID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BRANCH">
+      <EntityTypeMapping TypeName="EPAYMENTModel.BRANCH">
+        <MappingFragment StoreEntitySet="BRANCH">
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="HEADOFFICE" ColumnName="HEADOFFICE" />
+          <ScalarProperty Name="BRANCHNAME" ColumnName="BRANCHNAME" />
+          <ScalarProperty Name="BOUCODE" ColumnName="BOUCODE" />
+          <ScalarProperty Name="SOLID" ColumnName="SOLID" />
+          <ScalarProperty Name="BRANCHCODE" ColumnName="BRANCHCODE" />
+          <ScalarProperty Name="BANKID" ColumnName="BANKID" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UTILITY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.UTILITY">
+        <MappingFragment StoreEntitySet="UTILITY">
+          <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+          <ScalarProperty Name="MOBILE" ColumnName="MOBILE" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="LOGO" ColumnName="LOGO" />
+          <ScalarProperty Name="BUSINESSNAME" ColumnName="BUSINESSNAME" />
+          <ScalarProperty Name="COMPANY" ColumnName="COMPANY" />
+          <ScalarProperty Name="UTILITYID" ColumnName="UTILITYID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TELLERLIMITS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.TELLERLIMITS">
+        <MappingFragment StoreEntitySet="TELLERLIMITS">
+          <ScalarProperty Name="ACCOUNT" ColumnName="ACCOUNT" />
+          <ScalarProperty Name="CURRENCYID" ColumnName="CURRENCYID" />
+          <ScalarProperty Name="UPPER" ColumnName="UPPER" />
+          <ScalarProperty Name="LOWER" ColumnName="LOWER" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="LIMITID" ColumnName="LIMITID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="USER">
+      <EntityTypeMapping TypeName="EPAYMENTModel.USER">
+        <MappingFragment StoreEntitySet="USER">
+          <ScalarProperty Name="FAILEDATTEMPTS" ColumnName="FAILEDATTEMPTS" />
+          <ScalarProperty Name="LASTLOGIN" ColumnName="LASTLOGIN" />
+          <ScalarProperty Name="CHANGEPASS" ColumnName="CHANGEPASS" />
+          <ScalarProperty Name="ACTIVESESSION" ColumnName="ACTIVESESSION" />
+          <ScalarProperty Name="LASTPASSCHANGE" ColumnName="LASTPASSCHANGE" />
+          <ScalarProperty Name="PROFILEID" ColumnName="PROFILEID" />
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="PHONENO" ColumnName="PHONENO" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="LOGGEDINSESSION" ColumnName="LOGGEDINSESSION" />
+          <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+          <ScalarProperty Name="OTHERNAMES" ColumnName="OTHERNAMES" />
+          <ScalarProperty Name="SURNAME" ColumnName="SURNAME" />
+          <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="KCCAPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.KCCAPAYMENTS">
+        <MappingFragment StoreEntitySet="KCCAPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LOCALGOVPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.LOCALGOVPAYMENTS">
+        <MappingFragment StoreEntitySet="LOCALGOVPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="PAYMENTNANE" ColumnName="PAYMENTNANE" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANKSTATUS" ColumnName="BANKSTATUS" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="ROUTER" ColumnName="ROUTER" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NSSFPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.NSSFPAYMENTS">
+        <MappingFragment StoreEntitySet="NSSFPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="PAYMENTNANE" ColumnName="PAYMENTNANE" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NWSCPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.NWSCPAYMENTS">
+        <MappingFragment StoreEntitySet="NWSCPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="PAYMENTNANE" ColumnName="PAYMENTNANE" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="UTILTY_STATUS" ColumnName="UTILTY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PAYWAYPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.PAYWAYPAYMENTS">
+        <MappingFragment StoreEntitySet="PAYWAYPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="PAYMENTNANE" ColumnName="PAYMENTNANE" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="UTILTY_STATUS" ColumnName="UTILTY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UMEMEPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.UMEMEPAYMENTS">
+        <MappingFragment StoreEntitySet="UMEMEPAYMENTS">
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="RESPONSE" ColumnName="RESPONSE" />
+          <ScalarProperty Name="EMPLOYEENO" ColumnName="EMPLOYEENO" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="CUSTOMERTYPE" ColumnName="CUSTOMERTYPE" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="PAYMENTNANE" ColumnName="PAYMENTNANE" />
+          <ScalarProperty Name="TRANSACTIONCODE" ColumnName="TRANSACTIONCODE" />
+          <ScalarProperty Name="PAYMENTOPTION" ColumnName="PAYMENTOPTION" />
+          <ScalarProperty Name="COMMISION" ColumnName="COMMISION" />
+          <ScalarProperty Name="TRANSCATIONNO" ColumnName="TRANSCATIONNO" />
+          <ScalarProperty Name="RECIEPTNO" ColumnName="RECIEPTNO" />
+          <ScalarProperty Name="TRACENO" ColumnName="TRACENO" />
+          <ScalarProperty Name="CNOTIFIED" ColumnName="CNOTIFIED" />
+          <ScalarProperty Name="RNOTIFIED" ColumnName="RNOTIFIED" />
+          <ScalarProperty Name="REVERSED" ColumnName="REVERSED" />
+          <ScalarProperty Name="TNOTIFIED" ColumnName="TNOTIFIED" />
+          <ScalarProperty Name="TRANSACTED" ColumnName="TRANSACTED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DRACCOUNT" ColumnName="DRACCOUNT" />
+          <ScalarProperty Name="DRBRANCH" ColumnName="DRBRANCH" />
+          <ScalarProperty Name="CRACCOUNT" ColumnName="CRACCOUNT" />
+          <ScalarProperty Name="CRBRANCH" ColumnName="CRBRANCH" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="USTATUS" ColumnName="USTATUS" />
+          <ScalarProperty Name="BSTATUS" ColumnName="BSTATUS" />
+          <ScalarProperty Name="VALUEDATE" ColumnName="VALUEDATE" />
+          <ScalarProperty Name="PAYDATE" ColumnName="PAYDATE" />
+          <ScalarProperty Name="AMOUNTPAID" ColumnName="AMOUNTPAID" />
+          <ScalarProperty Name="AMOUNTDUE" ColumnName="AMOUNTDUE" />
+          <ScalarProperty Name="EXPIREDATE" ColumnName="EXPIREDATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="CUSTOMERNAME" ColumnName="CUSTOMERNAME" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CONTRACT">
+      <EntityTypeMapping TypeName="EPAYMENTModel.CONTRACT">
+        <MappingFragment StoreEntitySet="CONTRACT">
+          <ScalarProperty Name="SOLID" ColumnName="SOLID" />
+          <ScalarProperty Name="COMMISSION" ColumnName="COMMISSION" />
+          <ScalarProperty Name="EXCISE_DUTY" ColumnName="EXCISE_DUTY" />
+          <ScalarProperty Name="EXCISE_DUTY_ACCOUNT" ColumnName="EXCISE_DUTY_ACCOUNT" />
+          <ScalarProperty Name="EFT_ACCOUNT_OFFSET" ColumnName="EFT_ACCOUNT_OFFSET" />
+          <ScalarProperty Name="RTGS_ACCOUNT_OFFSET" ColumnName="RTGS_ACCOUNT_OFFSET" />
+          <ScalarProperty Name="CHEQUE_CLEARING_OFFSET" ColumnName="CHEQUE_CLEARING_OFFSET" />
+          <ScalarProperty Name="CHEQUE_INHOUSE_OFFSET" ColumnName="CHEQUE_INHOUSE_OFFSET" />
+          <ScalarProperty Name="CHEQUE_ACCOUNT" ColumnName="CHEQUE_ACCOUNT" />
+          <ScalarProperty Name="CASH_ACCOUNT" ColumnName="CASH_ACCOUNT" />
+          <ScalarProperty Name="CURRENCYID" ColumnName="CURRENCYID" />
+          <ScalarProperty Name="UTILITYID" ColumnName="UTILITYID" />
+          <ScalarProperty Name="CONTRACTID" ColumnName="CONTRACTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="getValueDate" FunctionName="EPAYMENTModel.Store.SP_VALUEDATE" />
+    <FunctionImportMapping FunctionImportName="getReference" FunctionName="EPAYMENTModel.Store.GENERATE_REFERENCE" />
+    <EntitySetMapping Name="COUNTER">
+      <EntityTypeMapping TypeName="EPAYMENTModel.COUNTER">
+        <MappingFragment StoreEntitySet="COUNTER">
+          <ScalarProperty Name="CURRENTDATE" ColumnName="CURRENTDATE" />
+          <ScalarProperty Name="PAYWAY_OVERFLOW" ColumnName="PAYWAY_OVERFLOW" />
+          <ScalarProperty Name="PAYWAY_RUNNINGNO" ColumnName="PAYWAY_RUNNINGNO" />
+          <ScalarProperty Name="LOCGOV_OVERFLOW" ColumnName="LOCGOV_OVERFLOW" />
+          <ScalarProperty Name="LOCGOV_RUNNINGNO" ColumnName="LOCGOV_RUNNINGNO" />
+          <ScalarProperty Name="NWSC_OVERFLOW" ColumnName="NWSC_OVERFLOW" />
+          <ScalarProperty Name="NWSC_RUNNINGNO" ColumnName="NWSC_RUNNINGNO" />
+          <ScalarProperty Name="NSSF_OVERFLOW" ColumnName="NSSF_OVERFLOW" />
+          <ScalarProperty Name="NSSF_RUNNINGNO" ColumnName="NSSF_RUNNINGNO" />
+          <ScalarProperty Name="UMEME_OVERFLOW" ColumnName="UMEME_OVERFLOW" />
+          <ScalarProperty Name="UMEME_RUNNINGNO" ColumnName="UMEME_RUNNINGNO" />
+          <ScalarProperty Name="KCCA_OVERFLOW" ColumnName="KCCA_OVERFLOW" />
+          <ScalarProperty Name="KCCA_RUNNINGNO" ColumnName="KCCA_RUNNINGNO" />
+          <ScalarProperty Name="URA_OVERFLOW" ColumnName="URA_OVERFLOW" />
+          <ScalarProperty Name="URA_RUNNINGNO" ColumnName="URA_RUNNINGNO" />
+          <ScalarProperty Name="COUNTID" ColumnName="COUNTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="postURATransaction" FunctionName="EPAYMENTModel.Store.POST_URA" />
+    <EntitySetMapping Name="UPLOADDATA">
+      <EntityTypeMapping TypeName="EPAYMENTModel.UPLOADDATA">
+        <MappingFragment StoreEntitySet="UPLOADDATA">
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="ARCHIVED" ColumnName="ARCHIVED" />
+          <ScalarProperty Name="FROMHOST" ColumnName="FROMHOST" />
+          <ScalarProperty Name="TOHOST" ColumnName="TOHOST" />
+          <ScalarProperty Name="MAKERCHECKER" ColumnName="MAKERCHECKER" />
+          <ScalarProperty Name="RESPMSG" ColumnName="RESPMSG" />
+          <ScalarProperty Name="RESPCODE" ColumnName="RESPCODE" />
+          <ScalarProperty Name="REJECTED" ColumnName="REJECTED" />
+          <ScalarProperty Name="SUCCESSFUL" ColumnName="SUCCESSFUL" />
+          <ScalarProperty Name="AUTHORIZED" ColumnName="AUTHORIZED" />
+          <ScalarProperty Name="PROCESSING_CODE" ColumnName="PROCESSING_CODE" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="SERIAL_N0" ColumnName="SERIAL_N0" />
+          <ScalarProperty Name="STANID" ColumnName="STANID" />
+          <ScalarProperty Name="NARRATION" ColumnName="NARRATION" />
+          <ScalarProperty Name="CREDIT_BRANCH" ColumnName="CREDIT_BRANCH" />
+          <ScalarProperty Name="CREDIT_ACCOUNT" ColumnName="CREDIT_ACCOUNT" />
+          <ScalarProperty Name="COUNTRY_CODE" ColumnName="COUNTRY_CODE" />
+          <ScalarProperty Name="CURRENCY_CODE" ColumnName="CURRENCY_CODE" />
+          <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+          <ScalarProperty Name="DEBIT_BRANCH" ColumnName="DEBIT_BRANCH" />
+          <ScalarProperty Name="DEBIT_ACCOUNT" ColumnName="DEBIT_ACCOUNT" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="REFERENCE" ColumnName="REFERENCE" />
+          <ScalarProperty Name="UTILITY" ColumnName="UTILITY" />
+          <ScalarProperty Name="UPLOADID" ColumnName="UPLOADID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_URAPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_URAPAYMENTS">
+        <MappingFragment StoreEntitySet="VW_URAPAYMENTS">
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="CUSTOMER_REF" ColumnName="CUSTOMER_REF" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="checkTellerLimit" FunctionName="EPAYMENTModel.Store.SP_CHECK_TELLERLIMIT" />
+    <EntitySetMapping Name="VW_URA_TRANSACTION_TOAUTHORIZE">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_URA_TRANSACTION_TOAUTHORIZE">
+        <MappingFragment StoreEntitySet="VW_URA_TRANSACTION_TOAUTHORIZE">
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="DEBIT_NOTIFIED" ColumnName="DEBIT_NOTIFIED" />
+          <ScalarProperty Name="IS_DEBITED" ColumnName="IS_DEBITED" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_BR" ColumnName="COMM_BR" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="CUSTOMER_REF" ColumnName="CUSTOMER_REF" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_URA_CLEARING_TRANSACTION">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_URA_CLEARING_TRANSACTION">
+        <MappingFragment StoreEntitySet="VW_URA_CLEARING_TRANSACTION">
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="DEBIT_NOTIFIED" ColumnName="DEBIT_NOTIFIED" />
+          <ScalarProperty Name="IS_DEBITED" ColumnName="IS_DEBITED" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_BR" ColumnName="COMM_BR" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="CUSTOMER_REF" ColumnName="CUSTOMER_REF" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DCICENTRYPOINTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.DCICENTRYPOINTS">
+        <MappingFragment StoreEntitySet="DCICENTRYPOINTS">
+          <ScalarProperty Name="ENTRYPOINTNAME" ColumnName="ENTRYPOINTNAME" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="DCICENTRYPOINTID" ColumnName="DCICENTRYPOINTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IMIGRATIONPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.IMIGRATIONPAYMENTS">
+        <MappingFragment StoreEntitySet="IMIGRATIONPAYMENTS">
+          <ScalarProperty Name="MC_DATA_UNPROCESSED" ColumnName="MC_DATA_UNPROCESSED" />
+          <ScalarProperty Name="BACKUPDATE" ColumnName="BACKUPDATE" />
+          <ScalarProperty Name="RESULT_INDICATOR_PAY" ColumnName="RESULT_INDICATOR_PAY" />
+          <ScalarProperty Name="MC_SUCCESS_INDICATOR" ColumnName="MC_SUCCESS_INDICATOR" />
+          <ScalarProperty Name="MC_ERROR_VALIDATIONTYPE" ColumnName="MC_ERROR_VALIDATIONTYPE" />
+          <ScalarProperty Name="MC_ERROR_SUPPORTCODE" ColumnName="MC_ERROR_SUPPORTCODE" />
+          <ScalarProperty Name="MC_ERROR_FIELD" ColumnName="MC_ERROR_FIELD" />
+          <ScalarProperty Name="MC_ERROR_EXPLANATION" ColumnName="MC_ERROR_EXPLANATION" />
+          <ScalarProperty Name="MC_ERROR_CAUSE" ColumnName="MC_ERROR_CAUSE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_TERMINAL" ColumnName="MC_TRANSACTION_RESPONSE_TERMINAL" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_RECEIPT" ColumnName="MC_TRANSACTION_RESPONSE_RECEIPT" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_GATEWAYCODE" ColumnName="MC_TRANSACTION_RESPONSE_GATEWAYCODE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" ColumnName="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" ColumnName="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" />
+          <ScalarProperty Name="MC_TRANSACTION_ORDER_STATUS" ColumnName="MC_TRANSACTION_ORDER_STATUS" />
+          <ScalarProperty Name="MC_TRANSACTION_ORDER_ID" ColumnName="MC_TRANSACTION_ORDER_ID" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" />
+          <ScalarProperty Name="MC_DEVICE_MOBILEPHONEMODEL" ColumnName="MC_DEVICE_MOBILEPHONEMODEL" />
+          <ScalarProperty Name="MC_DEVICE_IPADDRESS" ColumnName="MC_DEVICE_IPADDRESS" />
+          <ScalarProperty Name="MC_DEVICE_HOSTNAME" ColumnName="MC_DEVICE_HOSTNAME" />
+          <ScalarProperty Name="MC_DEVICE_FINGERPRINT" ColumnName="MC_DEVICE_FINGERPRINT" />
+          <ScalarProperty Name="MC_DEVICE_BROWSER" ColumnName="MC_DEVICE_BROWSER" />
+          <ScalarProperty Name="MC_SESSION_VERSION" ColumnName="MC_SESSION_VERSION" />
+          <ScalarProperty Name="MC_SESSION_UPDATESTATUS" ColumnName="MC_SESSION_UPDATESTATUS" />
+          <ScalarProperty Name="MC_SESSION_ID" ColumnName="MC_SESSION_ID" />
+          <ScalarProperty Name="MC_RESULT" ColumnName="MC_RESULT" />
+          <ScalarProperty Name="MC_CORELATION" ColumnName="MC_CORELATION" />
+          <ScalarProperty Name="MC_MERCHANT" ColumnName="MC_MERCHANT" />
+          <ScalarProperty Name="MC_ORDER_ID" ColumnName="MC_ORDER_ID" />
+          <ScalarProperty Name="SETTLED_DATE" ColumnName="SETTLED_DATE" />
+          <ScalarProperty Name="SETTLED" ColumnName="SETTLED" />
+          <ScalarProperty Name="PAID_DATE" ColumnName="PAID_DATE" />
+          <ScalarProperty Name="PAID" ColumnName="PAID" />
+          <ScalarProperty Name="REGISTER_DATE" ColumnName="REGISTER_DATE" />
+          <ScalarProperty Name="REGISTERED" ColumnName="REGISTERED" />
+          <ScalarProperty Name="CORELATION" ColumnName="CORELATION" />
+          <ScalarProperty Name="NARRATION1" ColumnName="NARRATION1" />
+          <ScalarProperty Name="CURRENCY" ColumnName="CURRENCY" />
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_TIN" ColumnName="CUSTOMER_TIN" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="URAPAYMENTTYPE" ColumnName="URAPAYMENTTYPE" />
+          <ScalarProperty Name="PASSPORTPAYMENTTYPE" ColumnName="PASSPORTPAYMENTTYPE" />
+          <ScalarProperty Name="PASSPORTENTRYPOINT" ColumnName="PASSPORTENTRYPOINT" />
+          <ScalarProperty Name="PASSPORTNAME" ColumnName="PASSPORTNAME" />
+          <ScalarProperty Name="PASSPORTNO" ColumnName="PASSPORTNO" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="REFERENCE" ColumnName="REFERENCE" />
+          <ScalarProperty Name="TRANSACTIONID" ColumnName="TRANSACTIONID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RENTALCLIENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.RENTALCLIENTS">
+        <MappingFragment StoreEntitySet="RENTALCLIENTS">
+          <ScalarProperty Name="ACCOUNT" ColumnName="ACCOUNT" />
+          <ScalarProperty Name="CLIENTEMAIL" ColumnName="CLIENTEMAIL" />
+          <ScalarProperty Name="CLIENTADDRESS" ColumnName="CLIENTADDRESS" />
+          <ScalarProperty Name="CLIENTNAME" ColumnName="CLIENTNAME" />
+          <ScalarProperty Name="CLIENTCODE" ColumnName="CLIENTCODE" />
+          <ScalarProperty Name="CLIENTID" ColumnName="CLIENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RENTALPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.RENTALPAYMENTS">
+        <MappingFragment StoreEntitySet="RENTALPAYMENTS">
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="NARRATION" ColumnName="NARRATION" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="PAYMENT_STATUS" ColumnName="PAYMENT_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="SYSTEM_AMOUNT" ColumnName="SYSTEM_AMOUNT" />
+          <ScalarProperty Name="SYSTEM_ACCOUNT" ColumnName="SYSTEM_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="ROOM_NAME" ColumnName="ROOM_NAME" />
+          <ScalarProperty Name="BUILDING_NAME" ColumnName="BUILDING_NAME" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="TENANTCODE" ColumnName="TENANTCODE" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_IMIGRATIONPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_IMIGRATIONPAYMENTS">
+        <MappingFragment StoreEntitySet="VW_IMIGRATIONPAYMENTS">
+          <ScalarProperty Name="BRANCHNAME" ColumnName="BRANCHNAME" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+          <ScalarProperty Name="USERID" ColumnName="USERID" />
+          <ScalarProperty Name="MC_DATA_UNPROCESSED" ColumnName="MC_DATA_UNPROCESSED" />
+          <ScalarProperty Name="BACKUPDATE" ColumnName="BACKUPDATE" />
+          <ScalarProperty Name="RESULT_INDICATOR_PAY" ColumnName="RESULT_INDICATOR_PAY" />
+          <ScalarProperty Name="MC_SUCCESS_INDICATOR" ColumnName="MC_SUCCESS_INDICATOR" />
+          <ScalarProperty Name="MC_ERROR_VALIDATIONTYPE" ColumnName="MC_ERROR_VALIDATIONTYPE" />
+          <ScalarProperty Name="MC_ERROR_SUPPORTCODE" ColumnName="MC_ERROR_SUPPORTCODE" />
+          <ScalarProperty Name="MC_ERROR_FIELD" ColumnName="MC_ERROR_FIELD" />
+          <ScalarProperty Name="MC_ERROR_EXPLANATION" ColumnName="MC_ERROR_EXPLANATION" />
+          <ScalarProperty Name="MC_ERROR_CAUSE" ColumnName="MC_ERROR_CAUSE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_TERMINAL" ColumnName="MC_TRANSACTION_RESPONSE_TERMINAL" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_RECEIPT" ColumnName="MC_TRANSACTION_RESPONSE_RECEIPT" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_GATEWAYCODE" ColumnName="MC_TRANSACTION_RESPONSE_GATEWAYCODE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" ColumnName="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" />
+          <ScalarProperty Name="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" ColumnName="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" />
+          <ScalarProperty Name="MC_TRANSACTION_ORDER_STATUS" ColumnName="MC_TRANSACTION_ORDER_STATUS" />
+          <ScalarProperty Name="MC_TRANSACTION_ORDER_ID" ColumnName="MC_TRANSACTION_ORDER_ID" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" />
+          <ScalarProperty Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" ColumnName="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" />
+          <ScalarProperty Name="MC_DEVICE_MOBILEPHONEMODEL" ColumnName="MC_DEVICE_MOBILEPHONEMODEL" />
+          <ScalarProperty Name="MC_DEVICE_IPADDRESS" ColumnName="MC_DEVICE_IPADDRESS" />
+          <ScalarProperty Name="MC_DEVICE_HOSTNAME" ColumnName="MC_DEVICE_HOSTNAME" />
+          <ScalarProperty Name="MC_DEVICE_FINGERPRINT" ColumnName="MC_DEVICE_FINGERPRINT" />
+          <ScalarProperty Name="MC_DEVICE_BROWSER" ColumnName="MC_DEVICE_BROWSER" />
+          <ScalarProperty Name="MC_SESSION_VERSION" ColumnName="MC_SESSION_VERSION" />
+          <ScalarProperty Name="MC_SESSION_UPDATESTATUS" ColumnName="MC_SESSION_UPDATESTATUS" />
+          <ScalarProperty Name="MC_SESSION_ID" ColumnName="MC_SESSION_ID" />
+          <ScalarProperty Name="MC_RESULT" ColumnName="MC_RESULT" />
+          <ScalarProperty Name="MC_CORELATION" ColumnName="MC_CORELATION" />
+          <ScalarProperty Name="MC_MERCHANT" ColumnName="MC_MERCHANT" />
+          <ScalarProperty Name="MC_ORDER_ID" ColumnName="MC_ORDER_ID" />
+          <ScalarProperty Name="SETTLED_DATE" ColumnName="SETTLED_DATE" />
+          <ScalarProperty Name="SETTLED" ColumnName="SETTLED" />
+          <ScalarProperty Name="PAID_DATE" ColumnName="PAID_DATE" />
+          <ScalarProperty Name="PAID" ColumnName="PAID" />
+          <ScalarProperty Name="REGISTER_DATE" ColumnName="REGISTER_DATE" />
+          <ScalarProperty Name="REGISTERED" ColumnName="REGISTERED" />
+          <ScalarProperty Name="CORELATION" ColumnName="CORELATION" />
+          <ScalarProperty Name="NARRATION1" ColumnName="NARRATION1" />
+          <ScalarProperty Name="CURRENCY" ColumnName="CURRENCY" />
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_TIN" ColumnName="CUSTOMER_TIN" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="URAPAYMENTTYPE" ColumnName="URAPAYMENTTYPE" />
+          <ScalarProperty Name="PASSPORTPAYMENTTYPE" ColumnName="PASSPORTPAYMENTTYPE" />
+          <ScalarProperty Name="PASSPORTENTRYPOINT" ColumnName="PASSPORTENTRYPOINT" />
+          <ScalarProperty Name="PASSPORTNAME" ColumnName="PASSPORTNAME" />
+          <ScalarProperty Name="PASSPORTNO" ColumnName="PASSPORTNO" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="REFERENCE" ColumnName="REFERENCE" />
+          <ScalarProperty Name="TRANSACTIONID" ColumnName="TRANSACTIONID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_RENTAL_CLEARING_TRANSACTION">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_RENTAL_CLEARING_TRANSACTION">
+        <MappingFragment StoreEntitySet="VW_RENTAL_CLEARING_TRANSACTION">
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="NARRATION" ColumnName="NARRATION" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="PAYMENT_STATUS" ColumnName="PAYMENT_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="SYSTEM_AMOUNT" ColumnName="SYSTEM_AMOUNT" />
+          <ScalarProperty Name="SYSTEM_ACCOUNT" ColumnName="SYSTEM_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="ROOM_NAME" ColumnName="ROOM_NAME" />
+          <ScalarProperty Name="BUILDING_NAME" ColumnName="BUILDING_NAME" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="TENANTCODE" ColumnName="TENANTCODE" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_RENTAL_TRANSACTION_TOAUTHORIZE">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_RENTAL_TRANSACTION_TOAUTHORIZE">
+        <MappingFragment StoreEntitySet="VW_RENTAL_TRANSACTION_TOAUTHORIZE">
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="NARRATION" ColumnName="NARRATION" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="PAYMENT_STATUS" ColumnName="PAYMENT_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="SYSTEM_AMOUNT" ColumnName="SYSTEM_AMOUNT" />
+          <ScalarProperty Name="SYSTEM_ACCOUNT" ColumnName="SYSTEM_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="ROOM_NAME" ColumnName="ROOM_NAME" />
+          <ScalarProperty Name="BUILDING_NAME" ColumnName="BUILDING_NAME" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="TENANTCODE" ColumnName="TENANTCODE" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VW_RENTALPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.VW_RENTALPAYMENTS">
+        <MappingFragment StoreEntitySet="VW_RENTALPAYMENTS">
+          <ScalarProperty Name="BOUCODE" ColumnName="BOUCODE" />
+          <ScalarProperty Name="BRANCHNAME" ColumnName="BRANCHNAME" />
+          <ScalarProperty Name="SOLID" ColumnName="SOLID" />
+          <ScalarProperty Name="BRANCHCODE" ColumnName="BRANCHCODE" />
+          <ScalarProperty Name="BRANCHID" ColumnName="BRANCHID" />
+          <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="SYSTEM_AMOUNT" ColumnName="SYSTEM_AMOUNT" />
+          <ScalarProperty Name="SYSTEM_ACCOUNT" ColumnName="SYSTEM_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+          <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+          <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="ROOM_NAME" ColumnName="ROOM_NAME" />
+          <ScalarProperty Name="BUILDING_NAME" ColumnName="BUILDING_NAME" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="TENANTCODE" ColumnName="TENANTCODE" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="URAPAYMENTTYPES">
+      <EntityTypeMapping TypeName="EPAYMENTModel.URAPAYMENTTYPES">
+        <MappingFragment StoreEntitySet="URAPAYMENTTYPES">
+          <ScalarProperty Name="ACTIVE" ColumnName="ACTIVE" />
+          <ScalarProperty Name="TAX_HEAD_CURRENCY" ColumnName="TAX_HEAD_CURRENCY" />
+          <ScalarProperty Name="USER_ENTERABLE" ColumnName="USER_ENTERABLE" />
+          <ScalarProperty Name="BASE_VALUE" ColumnName="BASE_VALUE" />
+          <ScalarProperty Name="BASE_VALUE_CURRENCY" ColumnName="BASE_VALUE_CURRENCY" />
+          <ScalarProperty Name="CODE" ColumnName="CODE" />
+          <ScalarProperty Name="PMT_MDA_CATEGORY_NAME" ColumnName="PMT_MDA_CATEGORY_NAME" />
+          <ScalarProperty Name="MDANAME" ColumnName="MDANAME" />
+          <ScalarProperty Name="URAPAYMENTTYPEID" ColumnName="URAPAYMENTTYPEID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="postClearingTransaction" FunctionName="EPAYMENTModel.Store.POST_CLEARING" />
+    <FunctionImportMapping FunctionImportName="SP_ACCESSRIGHTS" FunctionName="EPAYMENTModel.Store.SP_ACCESSRIGHTS" />
+    <EntitySetMapping Name="MAKERCHECKER">
+      <EntityTypeMapping TypeName="EPAYMENTModel.MAKERCHECKER">
+        <MappingFragment StoreEntitySet="MAKERCHECKER">
+          <ScalarProperty Name="CHECKERDATE" ColumnName="CHECKERDATE" />
+          <ScalarProperty Name="STATUSID" ColumnName="STATUSID" />
+          <ScalarProperty Name="CHECKERID" ColumnName="CHECKERID" />
+          <ScalarProperty Name="MAKERID" ColumnName="MAKERID" />
+          <ScalarProperty Name="HASHCODE" ColumnName="HASHCODE" />
+          <ScalarProperty Name="QUERYSTRING" ColumnName="QUERYSTRING" />
+          <ScalarProperty Name="ACTIONDESCRIPTION" ColumnName="ACTIONDESCRIPTION" />
+          <ScalarProperty Name="OBJECTNAME" ColumnName="OBJECTNAME" />
+          <ScalarProperty Name="OBJECTCATEGORY" ColumnName="OBJECTCATEGORY" />
+          <ScalarProperty Name="MAKERCHECKERID" ColumnName="MAKERCHECKERID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="URAPAYMENTS">
+      <EntityTypeMapping TypeName="EPAYMENTModel.URAPAYMENTS">
+        <MappingFragment StoreEntitySet="URAPAYMENTS">
+          <ScalarProperty Name="ROUTENUMBER" ColumnName="ROUTENUMBER" />
+          <ScalarProperty Name="BACKUP_DATE" ColumnName="BACKUP_DATE" />
+          <ScalarProperty Name="STATUSDESC" ColumnName="STATUSDESC" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="AREA" ColumnName="AREA" />
+          <ScalarProperty Name="PAYMENTCODE" ColumnName="PAYMENTCODE" />
+          <ScalarProperty Name="PAYMENTTYPE" ColumnName="PAYMENTTYPE" />
+          <ScalarProperty Name="OFFLINE" ColumnName="OFFLINE" />
+          <ScalarProperty Name="CUSTOMER_TYPE" ColumnName="CUSTOMER_TYPE" />
+          <ScalarProperty Name="PAY_OPTION" ColumnName="PAY_OPTION" />
+          <ScalarProperty Name="UTIL_REFERENCE" ColumnName="UTIL_REFERENCE" />
+          <ScalarProperty Name="BANK_REFERENCE" ColumnName="BANK_REFERENCE" />
+          <ScalarProperty Name="PROC_CODE" ColumnName="PROC_CODE" />
+          <ScalarProperty Name="REJECT_REASON" ColumnName="REJECT_REASON" />
+          <ScalarProperty Name="REJECT_CODE" ColumnName="REJECT_CODE" />
+          <ScalarProperty Name="DISHONOURED" ColumnName="DISHONOURED" />
+          <ScalarProperty Name="FLAGED" ColumnName="FLAGED" />
+          <ScalarProperty Name="FLAG_DATE" ColumnName="FLAG_DATE" />
+          <ScalarProperty Name="CHQ_BRANCH" ColumnName="CHQ_BRANCH" />
+          <ScalarProperty Name="CHQ_BANK" ColumnName="CHQ_BANK" />
+          <ScalarProperty Name="CHEQUENO" ColumnName="CHEQUENO" />
+          <ScalarProperty Name="DEBIT_NOTIFIED" ColumnName="DEBIT_NOTIFIED" />
+          <ScalarProperty Name="IS_DEBITED" ColumnName="IS_DEBITED" />
+          <ScalarProperty Name="CREDIT_NOTIFIED" ColumnName="CREDIT_NOTIFIED" />
+          <ScalarProperty Name="IS_CREDITED" ColumnName="IS_CREDITED" />
+          <ScalarProperty Name="UTILITY_STATUS" ColumnName="UTILITY_STATUS" />
+          <ScalarProperty Name="BANK_STATUS" ColumnName="BANK_STATUS" />
+          <ScalarProperty Name="AUTHORISE_DATE" ColumnName="AUTHORISE_DATE" />
+          <ScalarProperty Name="AUTHORISED" ColumnName="AUTHORISED" />
+          <ScalarProperty Name="CHECKER" ColumnName="CHECKER" />
+          <ScalarProperty Name="VERIFY_DATE" ColumnName="VERIFY_DATE" />
+          <ScalarProperty Name="VERIFIED" ColumnName="VERIFIED" />
+          <ScalarProperty Name="MAKER" ColumnName="MAKER" />
+          <ScalarProperty Name="TAX_ACCOUNT" ColumnName="TAX_ACCOUNT" />
+          <ScalarProperty Name="TAX_AMOUNT" ColumnName="TAX_AMOUNT" />
+          <ScalarProperty Name="CHARGED" ColumnName="CHARGED" />
+          <ScalarProperty Name="COMM_AMOUNT" ColumnName="COMM_AMOUNT" />
+          <ScalarProperty Name="COMM_BR" ColumnName="COMM_BR" />
+          <ScalarProperty Name="COMM_ACCOUNT" ColumnName="COMM_ACCOUNT" />
+          <ScalarProperty Name="DEBIT_AMOUNT" ColumnName="DEBIT_AMOUNT" />
+          <ScalarProperty Name="DEBIT_RT" ColumnName="DEBIT_RT" />
+          <ScalarProperty Name="DEBIT_CUR" ColumnName="DEBIT_CUR" />
+          <ScalarProperty Name="DEBIT_ACC" ColumnName="DEBIT_ACC" />
+          <ScalarProperty Name="DEBIT_BR" ColumnName="DEBIT_BR" />
+          <ScalarProperty Name="CREDIT_AMOUNT" ColumnName="CREDIT_AMOUNT" />
+          <ScalarProperty Name="CREDIT_RT" ColumnName="CREDIT_RT" />
+          <ScalarProperty Name="CREDIT_CUR" ColumnName="CREDIT_CUR" />
+          <ScalarProperty Name="CREDIT_ACC" ColumnName="CREDIT_ACC" />
+          <ScalarProperty Name="CREDIT_BR" ColumnName="CREDIT_BR" />
+          <ScalarProperty Name="VALUE_DATE" ColumnName="VALUE_DATE" />
+          <ScalarProperty Name="PAY_DATE" ColumnName="PAY_DATE" />
+          <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+          <ScalarProperty Name="AMOUNT_DUE" ColumnName="AMOUNT_DUE" />
+          <ScalarProperty Name="EXPIRE_DATE" ColumnName="EXPIRE_DATE" />
+          <ScalarProperty Name="PRDATE" ColumnName="PRDATE" />
+          <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+          <ScalarProperty Name="CUSTOMER_NAME" ColumnName="CUSTOMER_NAME" />
+          <ScalarProperty Name="CUSTOMER_REF" ColumnName="CUSTOMER_REF" />
+          <ScalarProperty Name="PRN" ColumnName="PRN" />
+          <ScalarProperty Name="PAYMENTID" ColumnName="PAYMENTID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="COUNTRY">
+      <EntityTypeMapping TypeName="EPAYMENTModel.COUNTRY">
+        <MappingFragment StoreEntitySet="COUNTRY">
+          <ScalarProperty Name="CODE" ColumnName="CODE" />
+          <ScalarProperty Name="NAME" ColumnName="NAME" />
+          <ScalarProperty Name="COUNTRYID" ColumnName="COUNTRYID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

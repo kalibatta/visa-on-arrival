@@ -1,0 +1,185 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Web.SiteMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    <link rel="stylesheet" type="text/css" href="styles/redmond/jquery-ui-1.8.2.custom.css" />
+    <link rel="stylesheet" type="text/css" href="styles/msgBoxLight.css" />
+    <link href="styles/Site.css" rel="stylesheet" type="text/css" />
+
+    <script type="text/javascript" charset="utf-8" src="Scripts/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/jquery-ui-1.10.4.custom.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/jquery.filterinput.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/jquery.maskedinput.min.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/setcase.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/jquery.msgBox.js"></script>
+    <script type="text/javascript" charset="utf-8" src="Scripts/site.js"></script>
+
+    <script type="text/javascript" charset="utf-8">
+        function pageLoad(sender, args) {
+            $(function () {
+                $(".date").datepicker({ dateFormat: 'dd-M-yy' });
+                $(".alpha").filter_input({ regex: '[a-zA-Z]' });
+                $(".salphanum").filter_input({ regex: '[a-zA-Z0-9]-' });
+                $(".alphanum").filter_input({ regex: '[a-zA-Z0-9-_/ ]' });
+                $(".otheracc").filter_input({ regex: '[a-zA-Z0-9]' });
+                $(".acc").filter_input({ regex: '[0-9]' });
+                $(".amount").filter_input({ regex: '[0-9.-]' });
+                $(".number").filter_input({ regex: '[0-9]' });
+                $(".phone").filter_input({ regex: '[0-9]' });
+                $(".email").filter_input({ regex: '[a-zA-Z0-9_@.]' });
+                $(".alpha").Setcase({ caseValue: 'upper' });
+                $(".alphanum").Setcase({ caseValue: 'upper' });
+                $(".salphanum").Setcase({ caseValue: 'upper' });
+                $(".otheracc").Setcase({ caseValue: 'upper' });
+            });
+        }
+
+        function disableBackButton() {
+            window.history.forward();
+        }
+        setTimeout("disableBackButton()", 0);
+
+    </script>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        .auto-style2 {
+            width: 311px;
+        }
+
+        .auto-style3 {
+            width: 36.8em;
+            height: 5.4em;
+        }
+    </style>
+</head>
+<body>
+
+    <form runat="server">
+        <div class="page">
+            <asp:ScriptManager ID="ScriptManager1" runat="server">
+            </asp:ScriptManager>
+            <div class="header">
+                <div id="progressDialog" title="Processing" style="display: none;">
+                    <img src="img/progress.gif" alt="Processing" />
+                    <p>Please wait...</p>
+                </div>
+                <div class="title" style="float: left; width: 100%">
+                    <div class='top-img'>
+                        <img src="img/top_img.png" alt="Top Image" width="100%" height="100%" />
+                    </div>
+                    <table width="100%">
+                        <tr align="left" valign="middle">
+                            <td valign="middle" colspan="2" style="background-color: white">
+
+                                <table width="100%">
+                                    <tr>
+                                        <td class="auto-style2">
+                                            <div align="center">
+                                                <img alt="xpresspayR.jpg" class="xpresspayRx" src="./img/xpresspayR.jpg" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div align="center">
+                                                <img alt="SecureOnline.png" class="auto-style3" src="./img/SecureOnline.png" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="width: 50%" valign="bottom">
+                                <table width="100%">
+                                    <tr>
+                                        <td>
+                                            <asp:Label ID="lbllicense" runat="server" Font-Bold="true" Font-Size="15px"></asp:Label></td>
+                                    </tr>
+                                    <tr align="center">
+
+                                        <td style="padding-left: 10px; padding-right: 10px;" align="right">
+                                            <asp:Label ID="lblUserStatus" runat="server" Text="Label"></asp:Label>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table width="100%">
+                                    <tr align="center">
+                                        <td style="padding-left: 10px; padding-right: 10px; width: 414px"></td>
+                                        <td style="padding-left: 10px; padding-right: 10px;" align="right">
+                                            <asp:Label ID="lblProcDate" runat="server" Font-Bold="True" ForeColor="Yellow" Style="font-size: 12px;"></asp:Label>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+                <div class="clear hideSkiplink" style="background: #001C54">
+                    <table width="100%" border="0" style="border: none; padding: 0px">
+                        <tr>
+                            <td style="width: 60%">
+                                <asp:Menu ID="NavigationMenu" runat="server" CssClass="menu"
+                                    EnableViewState="False" IncludeStyleBlock="False" Orientation="Horizontal">
+                                    <Items>
+                                    </Items>
+                                    <StaticItemTemplate>
+                                        <%# Eval("Text") %>
+                                    </StaticItemTemplate>
+                                </asp:Menu>
+                            </td>
+                            <td style="width: 30%">
+                                <table width="100%" border="0" style="background: #001C54; border: none; padding: 0px">
+                                    <tr>
+                                        <td style="width:50%">
+                                            <asp:Label ID="lblUserName" runat="server" Text="Label" ForeColor="White"></asp:Label></td>
+                                        <td>
+                                            <table width="100%">
+                                                <tr>
+                                                    <td  align="left">
+                                                        <asp:HyperLink ID="hyplicense" runat="server" Font-Bold="True" Font-Size="11px"
+                                                            ForeColor="Red" NavigateUrl="license.aspx" Text="UPDATE LICENSE"
+                                                            Visible="false"></asp:HyperLink>
+                                                    </td>
+                                                    <td  align="right">
+                                                        <asp:HyperLink runat="server" ID="hypLogout" NavigateUrl="logout.aspx" Text="LOG OUT"
+                                                            ForeColor="#FFCCFF" Font-Bold="True" Font-Size="11px"></asp:HyperLink>
+                                                    </td>
+                                                </tr>
+                                            </table>
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="main">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <div class="clear">
+            </div>
+        </div>
+        <div id="footer">
+            <table class="social_follow" style="float: right">
+                <tr>
+                    <td class="follow">Follow us:</td>
+                    <td><a href="https://www.facebook.com/OrientBankUG">
+                        <img class="social_icon" src="img/fb.png" alt="" /></a></td>
+                    <td><a href="https://twitter.com/OrientBankUG">
+                        <img class="social_icon" src="img/tw.png" alt="" /></a></td>
+                    <td><a href="https://plus.google.com/+OrientBankUg">
+                        <img class="social_icon" src="img/gp.png" alt="" /></a></td>
+                    <td><a href="https://www.linkedin.com/company/orient-bank-uganda">
+                        <img class="social_icon" src="img/in.png" alt="" /></a></td>
+                </tr>
+            </table>
+        </div>
+
+    </form>
+</body>
+</html>

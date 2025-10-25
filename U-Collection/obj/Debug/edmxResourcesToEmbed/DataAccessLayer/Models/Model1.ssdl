@@ -1,0 +1,2635 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="EPAYMENTModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="ACCESSRIGHT">
+    <Key>
+      <PropertyRef Name="ACCESSRIGHTID" />
+    </Key>
+    <Property Name="ACCESSRIGHTID" Type="decimal" Precision="10" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PROFILEID" Type="int" Nullable="false" />
+    <Property Name="MENUID" Type="int" Nullable="false" />
+    <Property Name="ACTIVE" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AUDITTRAIL">
+    <Key>
+      <PropertyRef Name="AUDITID" />
+    </Key>
+    <Property Name="AUDITID" Type="decimal" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="USERID" Type="int" />
+    <Property Name="MODULENAME" Type="varchar(max)" Nullable="false" />
+    <Property Name="AUDITACTION" Type="varchar(max)" Nullable="false" />
+    <Property Name="AUDITDATE" Type="datetime" Nullable="false" />
+    <Property Name="WINDOWSUSER" Type="varchar(max)" Nullable="false" />
+    <Property Name="IPADDRESS" Type="varchar(max)" Nullable="false" />
+    <Property Name="WORKSTATION" Type="varchar(max)" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+    <Property Name="HASHCODE" Type="varchar(max)" Nullable="false" />
+    <Property Name="SYSTDATE" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BANK">
+    <Key>
+      <PropertyRef Name="BANKID" />
+    </Key>
+    <Property Name="BANKID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BANKCODE" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="BANKNAME" Type="varchar(max)" Nullable="false" />
+    <Property Name="BANKABBREV" Type="varchar" MaxLength="10" />
+    <Property Name="ACTIVE" Type="bit" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BRANCH">
+    <Key>
+      <PropertyRef Name="BRANCHID" />
+    </Key>
+    <Property Name="BRANCHID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BANKID" Type="int" Nullable="false" />
+    <Property Name="BRANCHCODE" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="SOLID" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="BOUCODE" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="BRANCHNAME" Type="varchar(max)" Nullable="false" />
+    <Property Name="HEADOFFICE" Type="bit" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="COMMISSION">
+    <Key>
+      <PropertyRef Name="COMMISSIONID" />
+    </Key>
+    <Property Name="COMMISSIONID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="TRANSCATIONNO" Type="nvarchar" MaxLength="20" />
+    <Property Name="AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DRACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DRBRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="CRACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CRBRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="BACKUPDATE" Type="datetime" />
+    <Property Name="AUTHDATE" Type="datetime" />
+  </EntityType>
+  <EntityType Name="CONTRACT">
+    <Key>
+      <PropertyRef Name="CONTRACTID" />
+    </Key>
+    <Property Name="CONTRACTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UTILITYID" Type="int" Nullable="false" />
+    <Property Name="CURRENCYID" Type="int" Nullable="false" />
+    <Property Name="CASH_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CHEQUE_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CHEQUE_INHOUSE_OFFSET" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CHEQUE_CLEARING_OFFSET" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="RTGS_ACCOUNT_OFFSET" Type="nvarchar" MaxLength="20" />
+    <Property Name="EFT_ACCOUNT_OFFSET" Type="nvarchar" MaxLength="20" />
+    <Property Name="EXCISE_DUTY_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="EXCISE_DUTY" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="COMMISSION" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="SOLID" Type="nvarchar" MaxLength="5" />
+  </EntityType>
+  <EntityType Name="COUNTER">
+    <Key>
+      <PropertyRef Name="COUNTID" />
+    </Key>
+    <Property Name="COUNTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="URA_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="URA_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="KCCA_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="KCCA_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="UMEME_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="UMEME_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="NSSF_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="NSSF_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="NWSC_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="NWSC_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="LOCGOV_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="LOCGOV_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="PAYWAY_RUNNINGNO" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="PAYWAY_OVERFLOW" Type="numeric" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="CURRENTDATE" Type="datetime" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.COUNTRY' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="COUNTRY">
+    <Key>
+      <PropertyRef Name="COUNTRYID" />
+    </Key>
+    <Property Name="COUNTRYID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NAME" Type="nvarchar" MaxLength="255" />
+    <Property Name="CODE" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="CURRENCY">
+    <Key>
+      <PropertyRef Name="CURRENCYID" />
+    </Key>
+    <Property Name="CURRENCYID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CURRENCYCODE" Type="varchar" MaxLength="3" Nullable="false" />
+    <Property Name="CURRENCYNAME" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="UPLOADCODE" Type="varchar" MaxLength="5" />
+    <Property Name="ISOCODE" Type="varchar" MaxLength="5" />
+    <Property Name="VALUECAP" Type="money" Nullable="false" />
+    <Property Name="EXCHANGERATE" Type="decimal" Precision="18" Scale="4" Nullable="false" />
+    <Property Name="ROUNDCENTS" Type="bit" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DCICENTRYPOINTS">
+    <Key>
+      <PropertyRef Name="DCICENTRYPOINTID" />
+    </Key>
+    <Property Name="DCICENTRYPOINTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+    <Property Name="ENTRYPOINTNAME" Type="varchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.EODSUMMARY' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="EODSUMMARY">
+    <Key>
+      <PropertyRef Name="TABLENAME" />
+    </Key>
+    <Property Name="TABLENAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="ERRORMESSAGE" Type="varchar(max)" />
+    <Property Name="ERRORCODE" Type="varchar(max)" />
+  </EntityType>
+  <EntityType Name="EODTABLE">
+    <Key>
+      <PropertyRef Name="EODTABLEID" />
+    </Key>
+    <Property Name="EODTABLEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LIVETABLENAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="ARCHTABLENAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="ARCHIVECOLUMNS" Type="varchar(max)" Nullable="false" />
+    <Property Name="FILTERCLAUSE" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="GENERALPARAM">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ITEMKEY" Type="nchar" MaxLength="50" Nullable="false" />
+    <Property Name="ITEMVALUE" Type="nchar" MaxLength="200" Nullable="false" />
+    <Property Name="DESCRIPTION" Type="nchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="HOLIDAY">
+    <Key>
+      <PropertyRef Name="HOLIDAYID" />
+    </Key>
+    <Property Name="HOLIDAYID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HOLIDAYNAME" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="HOLIDAYDATE" Type="date" Nullable="false" />
+    <Property Name="LCYHOLIDAY" Type="bit" Nullable="false" />
+    <Property Name="FCYHOLIDAY" Type="bit" Nullable="false" />
+    <Property Name="RECURRENT" Type="bit" Nullable="false" />
+    <Property Name="MAKERID" Type="int" />
+    <Property Name="CHECKERID" Type="int" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+    <Property Name="CHECKERDATE" Type="datetime" />
+    <Property Name="SYSDATE" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+  </EntityType>
+  <EntityType Name="IMIGRATIONPAYMENTS">
+    <Key>
+      <PropertyRef Name="TRANSACTIONID" />
+    </Key>
+    <Property Name="TRANSACTIONID" Type="decimal" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="REFERENCE" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="PASSPORTNO" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTNAME" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTENTRYPOINT" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTPAYMENTTYPE" Type="nvarchar" MaxLength="100" />
+    <Property Name="URAPAYMENTTYPE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="CUSTOMER_TIN" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+    <Property Name="CURRENCY" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="NARRATION1" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CORELATION" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="REGISTERED" Type="bit" Nullable="false" />
+    <Property Name="REGISTER_DATE" Type="datetime" Nullable="false" />
+    <Property Name="PAID" Type="bit" Nullable="false" />
+    <Property Name="PAID_DATE" Type="datetime" />
+    <Property Name="SETTLED" Type="bit" Nullable="false" />
+    <Property Name="SETTLED_DATE" Type="datetime" />
+    <Property Name="MC_ORDER_ID" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_MERCHANT" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_CORELATION" Type="nvarchar" MaxLength="120" />
+    <Property Name="MC_RESULT" Type="nvarchar" MaxLength="10" />
+    <Property Name="MC_SESSION_ID" Type="nvarchar" MaxLength="40" />
+    <Property Name="MC_SESSION_UPDATESTATUS" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_SESSION_VERSION" Type="nvarchar" MaxLength="10" />
+    <Property Name="MC_DEVICE_BROWSER" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_DEVICE_FINGERPRINT" Type="nvarchar(max)" />
+    <Property Name="MC_DEVICE_HOSTNAME" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_DEVICE_IPADDRESS" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_DEVICE_MOBILEPHONEMODEL" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" Type="nvarchar" MaxLength="200" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_ORDER_ID" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_ORDER_STATUS" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_GATEWAYCODE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_RECEIPT" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_TERMINAL" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_ERROR_CAUSE" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_ERROR_EXPLANATION" Type="nvarchar(max)" />
+    <Property Name="MC_ERROR_FIELD" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_ERROR_SUPPORTCODE" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_ERROR_VALIDATIONTYPE" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_SUCCESS_INDICATOR" Type="nvarchar" MaxLength="50" />
+    <Property Name="RESULT_INDICATOR_PAY" Type="nvarchar" MaxLength="50" />
+    <Property Name="BACKUPDATE" Type="datetime" />
+    <Property Name="MC_DATA_UNPROCESSED" Type="text" />
+  </EntityType>
+  <EntityType Name="IMPORTED_FILE">
+    <Key>
+      <PropertyRef Name="IMPORTED_FILEID" />
+    </Key>
+    <Property Name="IMPORTED_FILEID" Type="numeric" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IMPORTED_FILENAME" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="FULLPATH" Type="varchar(max)" Nullable="false" />
+    <Property Name="FILESIZE" Type="decimal" Precision="36" Scale="2" Nullable="false" />
+    <Property Name="IMPORTDATE" Type="datetime" Nullable="false" />
+    <Property Name="USERID" Type="int" Nullable="false" />
+    <Property Name="NOOFRECORDS" Type="int" Nullable="false" />
+    <Property Name="TOTALAMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="NOOFREJECTS" Type="int" Nullable="false" />
+    <Property Name="REJECTAMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="KCCAPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="50" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="PRDATE" Type="datetime" />
+    <Property Name="EXPIRE_DATE" Type="datetime" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="CREDIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="CREDIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="CREDIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="DEBIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="LOCALGOVPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="50" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="ROUTER" Type="nchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="datetime" />
+    <Property Name="EXPIRE_DATE" Type="datetime" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="BANKSTATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="CREDIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="CREDIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="CREDIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="DEBIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSCATIONNO" Type="nchar" MaxLength="20" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTNANE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="MAKERCHECKER">
+    <Key>
+      <PropertyRef Name="MAKERCHECKERID" />
+    </Key>
+    <Property Name="MAKERCHECKERID" Type="decimal" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OBJECTCATEGORY" Type="int" Nullable="false" />
+    <Property Name="OBJECTNAME" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="ACTIONDESCRIPTION" Type="varchar(max)" Nullable="false" />
+    <Property Name="QUERYSTRING" Type="varchar(max)" Nullable="false" />
+    <Property Name="HASHCODE" Type="varchar(max)" Nullable="false" />
+    <Property Name="MAKERID" Type="int" Nullable="false" />
+    <Property Name="CHECKERID" Type="int" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+    <Property Name="CHECKERDATE" Type="datetime" />
+  </EntityType>
+  <EntityType Name="MENU">
+    <Key>
+      <PropertyRef Name="MENUID" />
+    </Key>
+    <Property Name="MENUID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MENUCODE" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MENUNAME" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MENUURL" Type="varchar(max)" Nullable="false" />
+    <Property Name="MENUCATEGORYID" Type="int" Nullable="false" />
+    <Property Name="MENULEVEL" Type="int" Nullable="false" />
+    <Property Name="MAINMENU" Type="bit" Nullable="false" />
+    <Property Name="FUNCTIONAL" Type="bit" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MENUCATEGORY">
+    <Key>
+      <PropertyRef Name="MENUCATEGORYID" />
+    </Key>
+    <Property Name="MENUCATEGORYID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MENUCATEGORYNAME" Type="varchar" MaxLength="25" Nullable="false" />
+  </EntityType>
+  <EntityType Name="NOTIFICATIONS">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CUSTOMERID" Type="int" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="PAID" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="DEBITED" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="NARRATION" Type="nvarchar(max)" />
+    <Property Name="UTILITY" Type="nvarchar" MaxLength="10" />
+    <Property Name="BROADCAST" Type="bit" />
+    <Property Name="SENT" Type="bit" />
+    <Property Name="RECIEVED" Type="bit" />
+    <Property Name="CREATED" Type="datetime" />
+    <Property Name="MODIFIED" Type="datetime" />
+    <Property Name="PRINTABLE" Type="bit" />
+  </EntityType>
+  <EntityType Name="NSSFPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="50" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="PRDATE" Type="datetime" />
+    <Property Name="EXPIRE_DATE" Type="datetime" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="CREDIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="CREDIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="CREDIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="DEBIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSCATIONNO" Type="nchar" MaxLength="20" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTNANE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.NWSC_AREAS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="NWSC_AREAS">
+    <Key>
+      <PropertyRef Name="AREAID" />
+    </Key>
+    <Property Name="AREAID" Type="decimal" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="COMPANY" Type="varchar" MaxLength="50" />
+    <Property Name="AREANAME" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="NWSCPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="50" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="PRDATE" Type="datetime" />
+    <Property Name="EXPIRE_DATE" Type="datetime" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILTY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="CREDIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="CREDIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="CREDIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="DEBIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSCATIONNO" Type="nchar" MaxLength="20" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTNANE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="PASSWORDLIST">
+    <Key>
+      <PropertyRef Name="PASSWORDLISTID" />
+    </Key>
+    <Property Name="PASSWORDLISTID" Type="numeric" Precision="28" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="USERID" Type="int" Nullable="false" />
+    <Property Name="PASSWORD" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="CHANGEDATE" Type="datetime" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.PAYMENTOPTION' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="PAYMENTOPTION">
+    <Key>
+      <PropertyRef Name="CODE" />
+      <PropertyRef Name="OPTION" />
+    </Key>
+    <Property Name="CODE" Type="nchar" MaxLength="10" Nullable="false" />
+    <Property Name="OPTION" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAYMENTTYPES">
+    <Key>
+      <PropertyRef Name="CODE" />
+      <PropertyRef Name="TYPE" />
+    </Key>
+    <Property Name="CODE" Type="nchar" MaxLength="10" Nullable="false" />
+    <Property Name="TYPE" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PAYWAYPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="50" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILTY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="CREDIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="CREDIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="CREDIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="CREDIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_BR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_ACC" Type="nchar" MaxLength="20" />
+    <Property Name="DEBIT_CUR" Type="nchar" MaxLength="5" />
+    <Property Name="DEBIT_RT" Type="nchar" MaxLength="10" />
+    <Property Name="DEBIT_AMOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSCATIONNO" Type="nchar" MaxLength="20" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTNANE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="PROFILE">
+    <Key>
+      <PropertyRef Name="PROFILEID" />
+    </Key>
+    <Property Name="PROFILEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PROFILECODE" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="PROFILENAME" Type="varchar(max)" Nullable="false" />
+    <Property Name="PROFILEDESC" Type="varchar(max)" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RENTALCLIENTS">
+    <Key>
+      <PropertyRef Name="CLIENTID" />
+    </Key>
+    <Property Name="CLIENTID" Type="decimal" Precision="18" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CLIENTCODE" Type="nchar" MaxLength="10" Nullable="false" />
+    <Property Name="CLIENTNAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="CLIENTADDRESS" Type="nchar" MaxLength="100" />
+    <Property Name="CLIENTEMAIL" Type="nchar" MaxLength="100" />
+    <Property Name="ACCOUNT" Type="nchar" MaxLength="20" Nullable="false" />
+  </EntityType>
+  <EntityType Name="RENTALPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="decimal" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TENANTCODE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="BUILDING_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="ROOM_NAME" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PERIOD" Type="int" Nullable="false" />
+    <Property Name="START_DATE" Type="date" Nullable="false" />
+    <Property Name="END_DATE" Type="date" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="SYSTEM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="SYSTEM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="PAYMENT_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="100" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="NARRATION" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="REPORT">
+    <Key>
+      <PropertyRef Name="REPORTID" />
+    </Key>
+    <Property Name="REPORTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="REPORTNAME" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="REPORTVIEW" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="REPORTTYPE" Type="int" Nullable="false" />
+    <Property Name="GROUPFIELD" Type="varchar(max)" Nullable="false" />
+    <Property Name="DISPLAYFIELDS" Type="varchar(max)" Nullable="false" />
+    <Property Name="REPORTFILTER" Type="varchar(max)" Nullable="false" />
+    <Property Name="REPORTFILENAME" Type="varchar" MaxLength="50" />
+    <Property Name="FUNCTIONAL" Type="bit" />
+  </EntityType>
+  <EntityType Name="SECURITYPARAM">
+    <Key>
+      <PropertyRef Name="SECURITYPARAMID" />
+    </Key>
+    <Property Name="SECURITYPARAMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PARAMNAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="PARAMVALUE" Type="varchar(max)" Nullable="false" />
+    <Property Name="PARAMDESC" Type="varchar(max)" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="STATUS">
+    <Key>
+      <PropertyRef Name="STATUSID" />
+    </Key>
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+    <Property Name="STATUSDESC" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SYSCONGFIG">
+    <Key>
+      <PropertyRef Name="SYSCONGFIGID" />
+    </Key>
+    <Property Name="SYSCONGFIGID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SYSCONFIGNAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="SYSCONFIGVALUE" Type="varchar(max)" Nullable="false" />
+    <Property Name="SYSCONFIGDESC" Type="varchar(max)" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TELLERLIMITS">
+    <Key>
+      <PropertyRef Name="LIMITID" />
+    </Key>
+    <Property Name="LIMITID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="USERID" Type="int" Nullable="false" />
+    <Property Name="LOWER" Type="money" Nullable="false" />
+    <Property Name="UPPER" Type="money" Nullable="false" />
+    <Property Name="CURRENCYID" Type="int" Nullable="false" />
+    <Property Name="ACCOUNT" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="TOKENS">
+    <Key>
+      <PropertyRef Name="PaymentID" />
+    </Key>
+    <Property Name="ReferenceNumber" Type="varchar" MaxLength="50" />
+    <Property Name="ReceiptNo" Type="varchar" MaxLength="50" />
+    <Property Name="PayAccount" Type="varchar" MaxLength="50" />
+    <Property Name="DebtRecovery" Type="varchar" MaxLength="50" />
+    <Property Name="MeterNumber" Type="varchar" MaxLength="11" />
+    <Property Name="Units" Type="varchar" MaxLength="15" />
+    <Property Name="TokenValue" Type="varchar" MaxLength="50" />
+    <Property Name="Inflation" Type="varchar" MaxLength="50" />
+    <Property Name="Tax" Type="varchar" MaxLength="50" />
+    <Property Name="FX" Type="varchar" MaxLength="50" />
+    <Property Name="Fuel" Type="varchar" MaxLength="50" />
+    <Property Name="TotalAmount" Type="varchar" MaxLength="50" />
+    <Property Name="PrepaidToken" Type="varchar" MaxLength="50" />
+    <Property Name="StatusCode" Type="nchar" MaxLength="10" />
+    <Property Name="StatusDesc" Type="varchar" MaxLength="50" />
+    <Property Name="PaymentID" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UMEMEPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMERNAME" Type="nchar" MaxLength="50" />
+    <Property Name="PRDATE" Type="datetime" />
+    <Property Name="EXPIREDATE" Type="datetime" />
+    <Property Name="AMOUNTDUE" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="AMOUNTPAID" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYDATE" Type="datetime" />
+    <Property Name="VALUEDATE" Type="datetime" />
+    <Property Name="BSTATUS" Type="nchar" MaxLength="2" />
+    <Property Name="USTATUS" Type="nchar" MaxLength="2" />
+    <Property Name="PHONE" Type="nchar" MaxLength="15" />
+    <Property Name="CRBRANCH" Type="nchar" MaxLength="4" />
+    <Property Name="CRACCOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="DRBRANCH" Type="nchar" MaxLength="4" />
+    <Property Name="DRACCOUNT" Type="nchar" MaxLength="20" />
+    <Property Name="MAKER" Type="nchar" MaxLength="10" />
+    <Property Name="CHECKER" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSACTED" Type="bit" />
+    <Property Name="TNOTIFIED" Type="bit" />
+    <Property Name="REVERSED" Type="bit" />
+    <Property Name="RNOTIFIED" Type="bit" />
+    <Property Name="CNOTIFIED" Type="bit" />
+    <Property Name="TRACENO" Type="nchar" MaxLength="10" />
+    <Property Name="RECIEPTNO" Type="nchar" MaxLength="10" />
+    <Property Name="TRANSCATIONNO" Type="nchar" MaxLength="20" />
+    <Property Name="COMMISION" Type="decimal" Precision="19" Scale="4" />
+    <Property Name="PAYMENTOPTION" Type="nvarchar" MaxLength="10" />
+    <Property Name="TRANSACTIONCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAYMENTNANE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CUSTOMERTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="OFFLINE" Type="nvarchar" MaxLength="2" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="EMPLOYEENO" Type="nvarchar" MaxLength="20" />
+    <Property Name="RESPONSE" Type="nvarchar(max)" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="UPLOADDATA">
+    <Key>
+      <PropertyRef Name="UPLOADID" />
+    </Key>
+    <Property Name="UPLOADID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UTILITY" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="REFERENCE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_ACCOUNT" Type="nvarchar" MaxLength="20" />
+    <Property Name="DEBIT_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CURRENCY_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="COUNTRY_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="CREDIT_ACCOUNT" Type="nvarchar" MaxLength="20" />
+    <Property Name="CREDIT_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="NARRATION" Type="nvarchar" MaxLength="100" />
+    <Property Name="STANID" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="SERIAL_N0" Type="int" Nullable="false" />
+    <Property Name="PAY_DATE" Type="datetime" />
+    <Property Name="VALUE_DATE" Type="datetime" />
+    <Property Name="PROCESSING_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="AUTHORIZED" Type="bit" />
+    <Property Name="SUCCESSFUL" Type="bit" />
+    <Property Name="REJECTED" Type="bit" />
+    <Property Name="RESPCODE" Type="nvarchar" MaxLength="10" />
+    <Property Name="RESPMSG" Type="nvarchar(max)" />
+    <Property Name="MAKERCHECKER" Type="nvarchar" MaxLength="100" />
+    <Property Name="TOHOST" Type="datetime" />
+    <Property Name="FROMHOST" Type="datetime" />
+    <Property Name="ARCHIVED" Type="bit" />
+    <Property Name="BACKUP_DATE" Type="date" />
+  </EntityType>
+  <EntityType Name="UPLOADPARAM">
+    <Key>
+      <PropertyRef Name="UPLOADPARAMID" />
+    </Key>
+    <Property Name="UPLOADPARAMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+    <Property Name="CURRENCYID" Type="int" Nullable="false" />
+    <Property Name="SOLID" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="CLEARING_ACCOUNT" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_URA" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_KCCA" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_NSSF" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_UMEME" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_NWSC" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_LG" Type="varchar" MaxLength="20" />
+    <Property Name="COMM_ACCOUNT_PW" Type="varchar" MaxLength="20" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.UPLOADSUMMARY' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="UPLOADSUMMARY">
+    <Key>
+      <PropertyRef Name="UPLOADID" />
+      <PropertyRef Name="TRANREF" />
+      <PropertyRef Name="USERID" />
+    </Key>
+    <Property Name="UPLOADID" Type="decimal" Precision="38" Scale="0" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TRANREF" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="MESSAGE" Type="varchar(max)" />
+    <Property Name="USERID" Type="decimal" Precision="38" Scale="0" Nullable="false" />
+  </EntityType>
+  <EntityType Name="URAPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_REF" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CREDIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="IS_DEBITED" Type="bit" Nullable="false" />
+    <Property Name="DEBIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" Nullable="false" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="20" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="OFFLINE" Type="bit" Nullable="false" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="URAPAYMENTTYPES">
+    <Key>
+      <PropertyRef Name="URAPAYMENTTYPEID" />
+    </Key>
+    <Property Name="URAPAYMENTTYPEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MDANAME" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="PMT_MDA_CATEGORY_NAME" Type="varchar" MaxLength="500" Nullable="false" />
+    <Property Name="CODE" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="BASE_VALUE_CURRENCY" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="BASE_VALUE" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="USER_ENTERABLE" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="TAX_HEAD_CURRENCY" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="ACTIVE" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="USER">
+    <Key>
+      <PropertyRef Name="USERID" />
+    </Key>
+    <Property Name="USERID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="USERNAME" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="SURNAME" Type="varchar" MaxLength="30" Nullable="false" />
+    <Property Name="OTHERNAMES" Type="varchar(max)" Nullable="false" />
+    <Property Name="PASSWORD" Type="varchar(max)" Nullable="false" />
+    <Property Name="LOGGEDINSESSION" Type="varchar(max)" Nullable="false" />
+    <Property Name="EMAIL" Type="varchar" MaxLength="50" />
+    <Property Name="PHONENO" Type="varchar" MaxLength="20" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+    <Property Name="STATUSID" Type="int" Nullable="false" />
+    <Property Name="PROFILEID" Type="int" Nullable="false" />
+    <Property Name="LASTPASSCHANGE" Type="datetime" Nullable="false" />
+    <Property Name="ACTIVESESSION" Type="bit" Nullable="false" />
+    <Property Name="CHANGEPASS" Type="bit" Nullable="false" />
+    <Property Name="LASTLOGIN" Type="datetime" Nullable="false" />
+    <Property Name="FAILEDATTEMPTS" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UTILITY">
+    <Key>
+      <PropertyRef Name="UTILITYID" />
+    </Key>
+    <Property Name="UTILITYID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="COMPANY" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="BUSINESSNAME" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LOGO" Type="image" />
+    <Property Name="EMAIL" Type="nvarchar" MaxLength="100" />
+    <Property Name="MOBILE" Type="nvarchar" MaxLength="20" />
+    <Property Name="ADDRESS" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_IMIGRATIONPAYMENTS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_IMIGRATIONPAYMENTS">
+    <Key>
+      <PropertyRef Name="TRANSACTIONID" />
+      <PropertyRef Name="REFERENCE" />
+      <PropertyRef Name="PRN" />
+      <PropertyRef Name="PRDATE" />
+      <PropertyRef Name="EXPIRE_DATE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="CURRENCY" />
+      <PropertyRef Name="NARRATION1" />
+      <PropertyRef Name="CORELATION" />
+      <PropertyRef Name="REGISTERED" />
+      <PropertyRef Name="REGISTER_DATE" />
+      <PropertyRef Name="PAID" />
+      <PropertyRef Name="SETTLED" />
+      <PropertyRef Name="USERID" />
+      <PropertyRef Name="USERNAME" />
+      <PropertyRef Name="BRANCHID" />
+      <PropertyRef Name="BRANCHNAME" />
+    </Key>
+    <Property Name="TRANSACTIONID" Type="decimal" Precision="18" Scale="0" Nullable="false" />
+    <Property Name="REFERENCE" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="PASSPORTNO" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTNAME" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTENTRYPOINT" Type="nvarchar" MaxLength="100" />
+    <Property Name="PASSPORTPAYMENTTYPE" Type="nvarchar" MaxLength="100" />
+    <Property Name="URAPAYMENTTYPE" Type="nvarchar" MaxLength="10" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="CUSTOMER_TIN" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+    <Property Name="CURRENCY" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="NARRATION1" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CORELATION" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="REGISTERED" Type="bit" Nullable="false" />
+    <Property Name="REGISTER_DATE" Type="datetime" Nullable="false" />
+    <Property Name="PAID" Type="bit" Nullable="false" />
+    <Property Name="PAID_DATE" Type="datetime" />
+    <Property Name="SETTLED" Type="bit" Nullable="false" />
+    <Property Name="SETTLED_DATE" Type="datetime" />
+    <Property Name="MC_ORDER_ID" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_MERCHANT" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_CORELATION" Type="nvarchar" MaxLength="120" />
+    <Property Name="MC_RESULT" Type="nvarchar" MaxLength="10" />
+    <Property Name="MC_SESSION_ID" Type="nvarchar" MaxLength="40" />
+    <Property Name="MC_SESSION_UPDATESTATUS" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_SESSION_VERSION" Type="nvarchar" MaxLength="10" />
+    <Property Name="MC_DEVICE_BROWSER" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_DEVICE_FINGERPRINT" Type="nvarchar(max)" />
+    <Property Name="MC_DEVICE_HOSTNAME" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_DEVICE_IPADDRESS" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_DEVICE_MOBILEPHONEMODEL" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD" Type="nvarchar" MaxLength="200" />
+    <Property Name="MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_ORDER_ID" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_ORDER_STATUS" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_ACQUIRERCODE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_GATEWAYCODE" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_RECEIPT" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_TRANSACTION_RESPONSE_TERMINAL" Type="nvarchar" MaxLength="300" />
+    <Property Name="MC_ERROR_CAUSE" Type="nvarchar" MaxLength="20" />
+    <Property Name="MC_ERROR_EXPLANATION" Type="nvarchar(max)" />
+    <Property Name="MC_ERROR_FIELD" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_ERROR_SUPPORTCODE" Type="nvarchar" MaxLength="100" />
+    <Property Name="MC_ERROR_VALIDATIONTYPE" Type="nvarchar" MaxLength="50" />
+    <Property Name="MC_SUCCESS_INDICATOR" Type="nvarchar" MaxLength="50" />
+    <Property Name="RESULT_INDICATOR_PAY" Type="nvarchar" MaxLength="50" />
+    <Property Name="BACKUPDATE" Type="datetime" />
+    <Property Name="MC_DATA_UNPROCESSED" Type="nvarchar(max)" />
+    <Property Name="USERID" Type="int" Nullable="false" />
+    <Property Name="USERNAME" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+    <Property Name="BRANCHNAME" Type="varchar(max)" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_RENTAL_CLEARING_TRANSACTION' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_RENTAL_CLEARING_TRANSACTION">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="TENANTCODE" />
+      <PropertyRef Name="CUSTOMER_NAME" />
+      <PropertyRef Name="BUILDING_NAME" />
+      <PropertyRef Name="ROOM_NAME" />
+      <PropertyRef Name="PHONE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PERIOD" />
+      <PropertyRef Name="START_DATE" />
+      <PropertyRef Name="END_DATE" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CREDIT_ACC" />
+      <PropertyRef Name="CREDIT_BR" />
+      <PropertyRef Name="DEBIT_ACC" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="CHARGED" />
+      <PropertyRef Name="COMM_ACCOUNT" />
+      <PropertyRef Name="COMM_AMOUNT" />
+      <PropertyRef Name="TAX_ACCOUNT" />
+      <PropertyRef Name="TAX_AMOUNT" />
+      <PropertyRef Name="SYSTEM_ACCOUNT" />
+      <PropertyRef Name="SYSTEM_AMOUNT" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="FLAGED" />
+      <PropertyRef Name="DISHONOURED" />
+      <PropertyRef Name="PROC_CODE" />
+      <PropertyRef Name="BANK_REFERENCE" />
+      <PropertyRef Name="PAY_OPTION" />
+      <PropertyRef Name="CUSTOMER_TYPE" />
+      <PropertyRef Name="BRANCHID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="TENANTCODE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="BUILDING_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="ROOM_NAME" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PERIOD" Type="int" Nullable="false" />
+    <Property Name="START_DATE" Type="date" Nullable="false" />
+    <Property Name="END_DATE" Type="date" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="SYSTEM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="SYSTEM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="PAYMENT_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="100" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="NARRATION" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_RENTAL_TRANSACTION_TOAUTHORIZE' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_RENTAL_TRANSACTION_TOAUTHORIZE">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="TENANTCODE" />
+      <PropertyRef Name="CUSTOMER_NAME" />
+      <PropertyRef Name="BUILDING_NAME" />
+      <PropertyRef Name="ROOM_NAME" />
+      <PropertyRef Name="PHONE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PERIOD" />
+      <PropertyRef Name="START_DATE" />
+      <PropertyRef Name="END_DATE" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CREDIT_ACC" />
+      <PropertyRef Name="CREDIT_BR" />
+      <PropertyRef Name="DEBIT_ACC" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="CHARGED" />
+      <PropertyRef Name="COMM_ACCOUNT" />
+      <PropertyRef Name="COMM_AMOUNT" />
+      <PropertyRef Name="TAX_ACCOUNT" />
+      <PropertyRef Name="TAX_AMOUNT" />
+      <PropertyRef Name="SYSTEM_ACCOUNT" />
+      <PropertyRef Name="SYSTEM_AMOUNT" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="FLAGED" />
+      <PropertyRef Name="DISHONOURED" />
+      <PropertyRef Name="PROC_CODE" />
+      <PropertyRef Name="BANK_REFERENCE" />
+      <PropertyRef Name="PAY_OPTION" />
+      <PropertyRef Name="CUSTOMER_TYPE" />
+      <PropertyRef Name="BRANCHID" />
+    </Key>
+    <Property Name="PAYMENTID" Type="decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="TENANTCODE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="BUILDING_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="ROOM_NAME" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PERIOD" Type="int" Nullable="false" />
+    <Property Name="START_DATE" Type="date" Nullable="false" />
+    <Property Name="END_DATE" Type="date" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="SYSTEM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="SYSTEM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="PAYMENT_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="100" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="NARRATION" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_RENTALPAYMENTS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_RENTALPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="TENANTCODE" />
+      <PropertyRef Name="CUSTOMER_NAME" />
+      <PropertyRef Name="BUILDING_NAME" />
+      <PropertyRef Name="ROOM_NAME" />
+      <PropertyRef Name="PHONE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PERIOD" />
+      <PropertyRef Name="START_DATE" />
+      <PropertyRef Name="END_DATE" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CREDIT_ACC" />
+      <PropertyRef Name="CREDIT_BR" />
+      <PropertyRef Name="DEBIT_ACC" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="CHARGED" />
+      <PropertyRef Name="COMM_ACCOUNT" />
+      <PropertyRef Name="COMM_AMOUNT" />
+      <PropertyRef Name="TAX_ACCOUNT" />
+      <PropertyRef Name="TAX_AMOUNT" />
+      <PropertyRef Name="SYSTEM_ACCOUNT" />
+      <PropertyRef Name="SYSTEM_AMOUNT" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="FLAGED" />
+      <PropertyRef Name="DISHONOURED" />
+      <PropertyRef Name="PROC_CODE" />
+      <PropertyRef Name="BANK_REFERENCE" />
+      <PropertyRef Name="PAY_OPTION" />
+      <PropertyRef Name="CUSTOMER_TYPE" />
+      <PropertyRef Name="USERNAME" />
+      <PropertyRef Name="BRANCHID" />
+      <PropertyRef Name="BRANCHCODE" />
+      <PropertyRef Name="SOLID" />
+      <PropertyRef Name="BRANCHNAME" />
+      <PropertyRef Name="BOUCODE" />
+    </Key>
+    <Property Name="PAYMENTID" Type="decimal" Precision="38" Scale="0" Nullable="false" />
+    <Property Name="TENANTCODE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="BUILDING_NAME" Type="nchar" MaxLength="100" Nullable="false" />
+    <Property Name="ROOM_NAME" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PERIOD" Type="int" Nullable="false" />
+    <Property Name="START_DATE" Type="date" Nullable="false" />
+    <Property Name="END_DATE" Type="date" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="SYSTEM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="SYSTEM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="100" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" Nullable="false" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+    <Property Name="USERNAME" Type="varchar" MaxLength="20" Nullable="false" />
+    <Property Name="BRANCHID" Type="int" Nullable="false" />
+    <Property Name="BRANCHCODE" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="SOLID" Type="varchar" MaxLength="5" Nullable="false" />
+    <Property Name="BRANCHNAME" Type="varchar(max)" Nullable="false" />
+    <Property Name="BOUCODE" Type="varchar" MaxLength="10" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_URA_CLEARING_TRANSACTION' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_URA_CLEARING_TRANSACTION">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="PRN" />
+      <PropertyRef Name="PRDATE" />
+      <PropertyRef Name="EXPIRE_DATE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CREDIT_BR" />
+      <PropertyRef Name="CREDIT_ACC" />
+      <PropertyRef Name="CREDIT_CUR" />
+      <PropertyRef Name="CREDIT_RT" />
+      <PropertyRef Name="CREDIT_AMOUNT" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="DEBIT_ACC" />
+      <PropertyRef Name="DEBIT_CUR" />
+      <PropertyRef Name="DEBIT_RT" />
+      <PropertyRef Name="DEBIT_AMOUNT" />
+      <PropertyRef Name="COMM_ACCOUNT" />
+      <PropertyRef Name="COMM_BR" />
+      <PropertyRef Name="COMM_AMOUNT" />
+      <PropertyRef Name="CHARGED" />
+      <PropertyRef Name="TAX_AMOUNT" />
+      <PropertyRef Name="TAX_ACCOUNT" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="IS_DEBITED" />
+      <PropertyRef Name="DEBIT_NOTIFIED" />
+      <PropertyRef Name="CHQ_BANK" />
+      <PropertyRef Name="CHQ_BRANCH" />
+      <PropertyRef Name="FLAGED" />
+      <PropertyRef Name="DISHONOURED" />
+      <PropertyRef Name="OFFLINE" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_REF" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CREDIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="IS_DEBITED" Type="bit" Nullable="false" />
+    <Property Name="DEBIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" Nullable="false" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="20" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="OFFLINE" Type="bit" Nullable="false" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_URA_TRANSACTION_TOAUTHORIZE' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_URA_TRANSACTION_TOAUTHORIZE">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="PRN" />
+      <PropertyRef Name="PRDATE" />
+      <PropertyRef Name="EXPIRE_DATE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CREDIT_BR" />
+      <PropertyRef Name="CREDIT_ACC" />
+      <PropertyRef Name="CREDIT_CUR" />
+      <PropertyRef Name="CREDIT_RT" />
+      <PropertyRef Name="CREDIT_AMOUNT" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="DEBIT_ACC" />
+      <PropertyRef Name="DEBIT_CUR" />
+      <PropertyRef Name="DEBIT_RT" />
+      <PropertyRef Name="DEBIT_AMOUNT" />
+      <PropertyRef Name="COMM_ACCOUNT" />
+      <PropertyRef Name="COMM_BR" />
+      <PropertyRef Name="COMM_AMOUNT" />
+      <PropertyRef Name="CHARGED" />
+      <PropertyRef Name="TAX_AMOUNT" />
+      <PropertyRef Name="TAX_ACCOUNT" />
+      <PropertyRef Name="MAKER" />
+      <PropertyRef Name="VERIFIED" />
+      <PropertyRef Name="AUTHORISED" />
+      <PropertyRef Name="IS_CREDITED" />
+      <PropertyRef Name="CREDIT_NOTIFIED" />
+      <PropertyRef Name="IS_DEBITED" />
+      <PropertyRef Name="DEBIT_NOTIFIED" />
+      <PropertyRef Name="CHQ_BANK" />
+      <PropertyRef Name="CHQ_BRANCH" />
+      <PropertyRef Name="FLAGED" />
+      <PropertyRef Name="DISHONOURED" />
+      <PropertyRef Name="OFFLINE" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_REF" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CREDIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="CREDIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="CREDIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CREDIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_ACC" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="DEBIT_CUR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="DEBIT_RT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="DEBIT_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="COMM_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="COMM_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="COMM_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="CHARGED" Type="bit" Nullable="false" />
+    <Property Name="TAX_AMOUNT" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="TAX_ACCOUNT" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+    <Property Name="VERIFIED" Type="bit" Nullable="false" />
+    <Property Name="VERIFY_DATE" Type="datetime" />
+    <Property Name="CHECKER" Type="int" />
+    <Property Name="AUTHORISED" Type="bit" Nullable="false" />
+    <Property Name="AUTHORISE_DATE" Type="datetime" />
+    <Property Name="BANK_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="UTILITY_STATUS" Type="nchar" MaxLength="2" />
+    <Property Name="IS_CREDITED" Type="bit" Nullable="false" />
+    <Property Name="CREDIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="IS_DEBITED" Type="bit" Nullable="false" />
+    <Property Name="DEBIT_NOTIFIED" Type="bit" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" Nullable="false" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="FLAG_DATE" Type="datetime" />
+    <Property Name="FLAGED" Type="bit" Nullable="false" />
+    <Property Name="DISHONOURED" Type="bit" Nullable="false" />
+    <Property Name="REJECT_CODE" Type="nvarchar" MaxLength="4" />
+    <Property Name="REJECT_REASON" Type="nvarchar" MaxLength="20" />
+    <Property Name="PROC_CODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="UTIL_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="PAY_OPTION" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_TYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="OFFLINE" Type="bit" Nullable="false" />
+    <Property Name="PAYMENTTYPE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PAYMENTCODE" Type="nvarchar" MaxLength="5" />
+    <Property Name="AREA" Type="nvarchar" MaxLength="20" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="BACKUP_DATE" Type="date" />
+    <Property Name="ROUTENUMBER" Type="nvarchar" MaxLength="10" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'EPAYMENT.dbo.VW_URAPAYMENTS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="VW_URAPAYMENTS">
+    <Key>
+      <PropertyRef Name="PAYMENTID" />
+      <PropertyRef Name="PRN" />
+      <PropertyRef Name="PRDATE" />
+      <PropertyRef Name="EXPIRE_DATE" />
+      <PropertyRef Name="AMOUNT_DUE" />
+      <PropertyRef Name="AMOUNT_PAID" />
+      <PropertyRef Name="PAY_DATE" />
+      <PropertyRef Name="VALUE_DATE" />
+      <PropertyRef Name="CHQ_BANK" />
+      <PropertyRef Name="CHQ_BRANCH" />
+      <PropertyRef Name="DEBIT_BR" />
+      <PropertyRef Name="MAKER" />
+    </Key>
+    <Property Name="PAYMENTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PRN" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="CUSTOMER_REF" Type="nvarchar" MaxLength="20" />
+    <Property Name="CUSTOMER_NAME" Type="nchar" MaxLength="100" />
+    <Property Name="PHONE" Type="nvarchar" MaxLength="20" />
+    <Property Name="PRDATE" Type="date" Nullable="false" />
+    <Property Name="EXPIRE_DATE" Type="date" Nullable="false" />
+    <Property Name="AMOUNT_DUE" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="AMOUNT_PAID" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="PAY_DATE" Type="date" Nullable="false" />
+    <Property Name="VALUE_DATE" Type="date" Nullable="false" />
+    <Property Name="CHEQUENO" Type="nvarchar" MaxLength="6" />
+    <Property Name="CHQ_BANK" Type="nvarchar" MaxLength="2" Nullable="false" />
+    <Property Name="CHQ_BRANCH" Type="nvarchar" MaxLength="4" Nullable="false" />
+    <Property Name="BANK_REFERENCE" Type="nchar" MaxLength="20" />
+    <Property Name="STATUS" Type="nvarchar" MaxLength="4" />
+    <Property Name="STATUSDESC" Type="nvarchar(max)" />
+    <Property Name="DEBIT_BR" Type="nvarchar" MaxLength="5" Nullable="false" />
+    <Property Name="MAKER" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_ACCESSRIGHT_MENU">
+    <End Role="MENU" Type="Self.MENU" Multiplicity="1" />
+    <End Role="ACCESSRIGHT" Type="Self.ACCESSRIGHT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MENU">
+        <PropertyRef Name="MENUID" />
+      </Principal>
+      <Dependent Role="ACCESSRIGHT">
+        <PropertyRef Name="MENUID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AUDITTRAIL_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="AUDITTRAIL" Type="Self.AUDITTRAIL" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="AUDITTRAIL">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AUDITTRAIL_USER">
+    <End Role="USER" Type="Self.USER" Multiplicity="0..1" />
+    <End Role="AUDITTRAIL" Type="Self.AUDITTRAIL" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="AUDITTRAIL">
+        <PropertyRef Name="USERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BANK_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="BANK" Type="Self.BANK" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="BANK">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BRANCH_BANK">
+    <End Role="BANK" Type="Self.BANK" Multiplicity="1" />
+    <End Role="BRANCH" Type="Self.BRANCH" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BANK">
+        <PropertyRef Name="BANKID" />
+      </Principal>
+      <Dependent Role="BRANCH">
+        <PropertyRef Name="BANKID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BRANCH_DCICENTRYPOINTS">
+    <End Role="BRANCH" Type="Self.BRANCH" Multiplicity="1" />
+    <End Role="DCICENTRYPOINTS" Type="Self.DCICENTRYPOINTS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BRANCH">
+        <PropertyRef Name="BRANCHID" />
+      </Principal>
+      <Dependent Role="DCICENTRYPOINTS">
+        <PropertyRef Name="BRANCHID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_BRANCH_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="BRANCH" Type="Self.BRANCH" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="BRANCH">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CONTRACT_CURRENCY">
+    <End Role="CURRENCY" Type="Self.CURRENCY" Multiplicity="1" />
+    <End Role="CONTRACT" Type="Self.CONTRACT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CURRENCY">
+        <PropertyRef Name="CURRENCYID" />
+      </Principal>
+      <Dependent Role="CONTRACT">
+        <PropertyRef Name="CURRENCYID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CONTRACT_UTILITY">
+    <End Role="UTILITY" Type="Self.UTILITY" Multiplicity="1" />
+    <End Role="CONTRACT" Type="Self.CONTRACT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UTILITY">
+        <PropertyRef Name="UTILITYID" />
+      </Principal>
+      <Dependent Role="CONTRACT">
+        <PropertyRef Name="UTILITYID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HOLIDAY_CHECKER">
+    <End Role="USER" Type="Self.USER" Multiplicity="0..1" />
+    <End Role="HOLIDAY" Type="Self.HOLIDAY" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="HOLIDAY">
+        <PropertyRef Name="CHECKERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HOLIDAY_MAKER">
+    <End Role="USER" Type="Self.USER" Multiplicity="0..1" />
+    <End Role="HOLIDAY" Type="Self.HOLIDAY" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="HOLIDAY">
+        <PropertyRef Name="MAKERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_HOLIDAY_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="HOLIDAY" Type="Self.HOLIDAY" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="HOLIDAY">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MAKERCHECKER_CHECKER">
+    <End Role="USER" Type="Self.USER" Multiplicity="0..1" />
+    <End Role="MAKERCHECKER" Type="Self.MAKERCHECKER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="MAKERCHECKER">
+        <PropertyRef Name="CHECKERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MAKERCHECKER_MAKER">
+    <End Role="USER" Type="Self.USER" Multiplicity="1" />
+    <End Role="MAKERCHECKER" Type="Self.MAKERCHECKER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="MAKERCHECKER">
+        <PropertyRef Name="MAKERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MAKERCHECKER_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="MAKERCHECKER" Type="Self.MAKERCHECKER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="MAKERCHECKER">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MENU_MENUCATEGORY">
+    <End Role="MENUCATEGORY" Type="Self.MENUCATEGORY" Multiplicity="1" />
+    <End Role="MENU" Type="Self.MENU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MENUCATEGORY">
+        <PropertyRef Name="MENUCATEGORYID" />
+      </Principal>
+      <Dependent Role="MENU">
+        <PropertyRef Name="MENUCATEGORYID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_MENU_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="MENU" Type="Self.MENU" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="MENU">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PASSWORDLIST_USERID">
+    <End Role="USER" Type="Self.USER" Multiplicity="1" />
+    <End Role="PASSWORDLIST" Type="Self.PASSWORDLIST" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="PASSWORDLIST">
+        <PropertyRef Name="USERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PROFILE_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="PROFILE" Type="Self.PROFILE" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="PROFILE">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_RENTALPAYMENTS_USER">
+    <End Role="USER" Type="Self.USER" Multiplicity="1" />
+    <End Role="RENTALPAYMENTS" Type="Self.RENTALPAYMENTS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="RENTALPAYMENTS">
+        <PropertyRef Name="MAKER" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SECURITYPARAM_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="SECURITYPARAM" Type="Self.SECURITYPARAM" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="SECURITYPARAM">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SYSCONGFIG_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="SYSCONGFIG" Type="Self.SYSCONGFIG" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="SYSCONGFIG">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TELLERLIMITS_CURRENCY">
+    <End Role="CURRENCY" Type="Self.CURRENCY" Multiplicity="1" />
+    <End Role="TELLERLIMITS" Type="Self.TELLERLIMITS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CURRENCY">
+        <PropertyRef Name="CURRENCYID" />
+      </Principal>
+      <Dependent Role="TELLERLIMITS">
+        <PropertyRef Name="CURRENCYID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TELLERLIMITS_USER">
+    <End Role="USER" Type="Self.USER" Multiplicity="1" />
+    <End Role="TELLERLIMITS" Type="Self.TELLERLIMITS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="TELLERLIMITS">
+        <PropertyRef Name="USERID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UPLOADPARAM_BRANCH">
+    <End Role="BRANCH" Type="Self.BRANCH" Multiplicity="1" />
+    <End Role="UPLOADPARAM" Type="Self.UPLOADPARAM" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BRANCH">
+        <PropertyRef Name="BRANCHID" />
+      </Principal>
+      <Dependent Role="UPLOADPARAM">
+        <PropertyRef Name="BRANCHID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UPLOADPARAM_CURRENCY">
+    <End Role="CURRENCY" Type="Self.CURRENCY" Multiplicity="1" />
+    <End Role="UPLOADPARAM" Type="Self.UPLOADPARAM" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CURRENCY">
+        <PropertyRef Name="CURRENCYID" />
+      </Principal>
+      <Dependent Role="UPLOADPARAM">
+        <PropertyRef Name="CURRENCYID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_URAPAYMENTS_USER">
+    <End Role="USER" Type="Self.USER" Multiplicity="1" />
+    <End Role="URAPAYMENTS" Type="Self.URAPAYMENTS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="USER">
+        <PropertyRef Name="USERID" />
+      </Principal>
+      <Dependent Role="URAPAYMENTS">
+        <PropertyRef Name="MAKER" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_USER_BRANCH">
+    <End Role="BRANCH" Type="Self.BRANCH" Multiplicity="1" />
+    <End Role="USER" Type="Self.USER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BRANCH">
+        <PropertyRef Name="BRANCHID" />
+      </Principal>
+      <Dependent Role="USER">
+        <PropertyRef Name="BRANCHID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_USER_PROFILE">
+    <End Role="PROFILE" Type="Self.PROFILE" Multiplicity="1" />
+    <End Role="USER" Type="Self.USER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PROFILE">
+        <PropertyRef Name="PROFILEID" />
+      </Principal>
+      <Dependent Role="USER">
+        <PropertyRef Name="PROFILEID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_USER_STATUS">
+    <End Role="STATUS" Type="Self.STATUS" Multiplicity="1" />
+    <End Role="USER" Type="Self.USER" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="STATUS">
+        <PropertyRef Name="STATUSID" />
+      </Principal>
+      <Dependent Role="USER">
+        <PropertyRef Name="STATUSID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="GENERATE_REFERENCE" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="REFERENCRTYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="POST_CLEARING" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="REFERENCE" Type="varchar" Mode="In" />
+    <Parameter Name="PRN" Type="varchar" Mode="In" />
+    <Parameter Name="REVERSAL" Type="int" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="POST_TRANSACTIONS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="TRANSACTIONID" Type="decimal" Mode="In" />
+    <Parameter Name="USERID" Type="decimal" Mode="In" />
+  </Function>
+  <Function Name="POST_URA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="REFERENCE" Type="varchar" Mode="In" />
+    <Parameter Name="PRN" Type="varchar" Mode="In" />
+    <Parameter Name="USERID" Type="int" Mode="In" />
+    <Parameter Name="TYPE" Type="int" Mode="In" />
+  </Function>
+  <Function Name="RANDOM" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="GENERATED" Type="varchar" Mode="InOut" />
+  </Function>
+  <Function Name="SP_ACCESSRIGHTS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="PROFILEID" Type="int" Mode="In" />
+    <Parameter Name="USERID" Type="int" Mode="In" />
+  </Function>
+  <Function Name="SP_CHANGEUSERPASS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserId" Type="int" Mode="In" />
+    <Parameter Name="Password" Type="nvarchar" Mode="In" />
+    <Parameter Name="RawPassword" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="SP_CHECK_TELLERLIMIT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="USERID" Type="int" Mode="In" />
+    <Parameter Name="AMOUNT" Type="numeric" Mode="In" />
+    <Parameter Name="ISOCODE" Type="varchar" Mode="In" />
+  </Function>
+  <Function Name="SP_NEXTPROCESSINGDAY" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="TODAY" Type="date" Mode="In" />
+    <Parameter Name="NEXT" Type="date" Mode="InOut" />
+  </Function>
+  <Function Name="SP_RUNEOD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_SET_PROCESSINGDATE" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <Function Name="SP_VALUEDATE" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="TRANTYPE" Type="int" Mode="In" />
+  </Function>
+  <EntityContainer Name="EPAYMENTModelStoreContainer">
+    <EntitySet Name="ACCESSRIGHT" EntityType="Self.ACCESSRIGHT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AUDITTRAIL" EntityType="Self.AUDITTRAIL" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BANK" EntityType="Self.BANK" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BRANCH" EntityType="Self.BRANCH" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="COMMISSION" EntityType="Self.COMMISSION" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CONTRACT" EntityType="Self.CONTRACT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="COUNTER" EntityType="Self.COUNTER" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CURRENCY" EntityType="Self.CURRENCY" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DCICENTRYPOINTS" EntityType="Self.DCICENTRYPOINTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EODTABLE" EntityType="Self.EODTABLE" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GENERALPARAM" EntityType="Self.GENERALPARAM" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="HOLIDAY" EntityType="Self.HOLIDAY" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="IMIGRATIONPAYMENTS" EntityType="Self.IMIGRATIONPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="IMPORTED_FILE" EntityType="Self.IMPORTED_FILE" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KCCAPAYMENTS" EntityType="Self.KCCAPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LOCALGOVPAYMENTS" EntityType="Self.LOCALGOVPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MAKERCHECKER" EntityType="Self.MAKERCHECKER" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MENU" EntityType="Self.MENU" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MENUCATEGORY" EntityType="Self.MENUCATEGORY" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NOTIFICATIONS" EntityType="Self.NOTIFICATIONS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NSSFPAYMENTS" EntityType="Self.NSSFPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NWSCPAYMENTS" EntityType="Self.NWSCPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PASSWORDLIST" EntityType="Self.PASSWORDLIST" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAYMENTTYPES" EntityType="Self.PAYMENTTYPES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PAYWAYPAYMENTS" EntityType="Self.PAYWAYPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PROFILE" EntityType="Self.PROFILE" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RENTALCLIENTS" EntityType="Self.RENTALCLIENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="RENTALPAYMENTS" EntityType="Self.RENTALPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="REPORT" EntityType="Self.REPORT" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SECURITYPARAM" EntityType="Self.SECURITYPARAM" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="STATUS" EntityType="Self.STATUS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SYSCONGFIG" EntityType="Self.SYSCONGFIG" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TELLERLIMITS" EntityType="Self.TELLERLIMITS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TOKENS" EntityType="Self.TOKENS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UMEMEPAYMENTS" EntityType="Self.UMEMEPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UPLOADDATA" EntityType="Self.UPLOADDATA" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UPLOADPARAM" EntityType="Self.UPLOADPARAM" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="URAPAYMENTS" EntityType="Self.URAPAYMENTS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="URAPAYMENTTYPES" EntityType="Self.URAPAYMENTTYPES" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="USER" EntityType="Self.USER" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UTILITY" EntityType="Self.UTILITY" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="COUNTRY" EntityType="Self.COUNTRY" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [COUNTRY].[COUNTRYID] AS [COUNTRYID], 
+    [COUNTRY].[NAME] AS [NAME], 
+    [COUNTRY].[CODE] AS [CODE]
+    FROM [dbo].[COUNTRY] AS [COUNTRY]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="EODSUMMARY" EntityType="Self.EODSUMMARY" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [EODSUMMARY].[TABLENAME] AS [TABLENAME], 
+    [EODSUMMARY].[ERRORMESSAGE] AS [ERRORMESSAGE], 
+    [EODSUMMARY].[ERRORCODE] AS [ERRORCODE]
+    FROM [dbo].[EODSUMMARY] AS [EODSUMMARY]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="NWSC_AREAS" EntityType="Self.NWSC_AREAS" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [NWSC_AREAS].[AREAID] AS [AREAID], 
+    [NWSC_AREAS].[COMPANY] AS [COMPANY], 
+    [NWSC_AREAS].[AREANAME] AS [AREANAME]
+    FROM [dbo].[NWSC_AREAS] AS [NWSC_AREAS]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="PAYMENTOPTION" EntityType="Self.PAYMENTOPTION" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [PAYMENTOPTION].[CODE] AS [CODE], 
+    [PAYMENTOPTION].[OPTION] AS [OPTION]
+    FROM [dbo].[PAYMENTOPTION] AS [PAYMENTOPTION]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="UPLOADSUMMARY" EntityType="Self.UPLOADSUMMARY" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [UPLOADSUMMARY].[UPLOADID] AS [UPLOADID], 
+    [UPLOADSUMMARY].[TRANREF] AS [TRANREF], 
+    [UPLOADSUMMARY].[MESSAGE] AS [MESSAGE], 
+    [UPLOADSUMMARY].[USERID] AS [USERID]
+    FROM [dbo].[UPLOADSUMMARY] AS [UPLOADSUMMARY]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_IMIGRATIONPAYMENTS" EntityType="Self.VW_IMIGRATIONPAYMENTS" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_IMIGRATIONPAYMENTS].[TRANSACTIONID] AS [TRANSACTIONID], 
+    [VW_IMIGRATIONPAYMENTS].[REFERENCE] AS [REFERENCE], 
+    [VW_IMIGRATIONPAYMENTS].[PRN] AS [PRN], 
+    [VW_IMIGRATIONPAYMENTS].[PASSPORTNO] AS [PASSPORTNO], 
+    [VW_IMIGRATIONPAYMENTS].[PASSPORTNAME] AS [PASSPORTNAME], 
+    [VW_IMIGRATIONPAYMENTS].[PASSPORTENTRYPOINT] AS [PASSPORTENTRYPOINT], 
+    [VW_IMIGRATIONPAYMENTS].[PASSPORTPAYMENTTYPE] AS [PASSPORTPAYMENTTYPE], 
+    [VW_IMIGRATIONPAYMENTS].[URAPAYMENTTYPE] AS [URAPAYMENTTYPE], 
+    [VW_IMIGRATIONPAYMENTS].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_IMIGRATIONPAYMENTS].[CUSTOMER_TIN] AS [CUSTOMER_TIN], 
+    [VW_IMIGRATIONPAYMENTS].[PHONE] AS [PHONE], 
+    [VW_IMIGRATIONPAYMENTS].[PRDATE] AS [PRDATE], 
+    [VW_IMIGRATIONPAYMENTS].[EXPIRE_DATE] AS [EXPIRE_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_IMIGRATIONPAYMENTS].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_IMIGRATIONPAYMENTS].[PAY_DATE] AS [PAY_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[MAKER] AS [MAKER], 
+    [VW_IMIGRATIONPAYMENTS].[VERIFIED] AS [VERIFIED], 
+    [VW_IMIGRATIONPAYMENTS].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[CHECKER] AS [CHECKER], 
+    [VW_IMIGRATIONPAYMENTS].[AUTHORISED] AS [AUTHORISED], 
+    [VW_IMIGRATIONPAYMENTS].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_IMIGRATIONPAYMENTS].[UTILITY_STATUS] AS [UTILITY_STATUS], 
+    [VW_IMIGRATIONPAYMENTS].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_IMIGRATIONPAYMENTS].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_IMIGRATIONPAYMENTS].[STATUS] AS [STATUS], 
+    [VW_IMIGRATIONPAYMENTS].[STATUSDESC] AS [STATUSDESC], 
+    [VW_IMIGRATIONPAYMENTS].[ROUTENUMBER] AS [ROUTENUMBER], 
+    [VW_IMIGRATIONPAYMENTS].[CURRENCY] AS [CURRENCY], 
+    [VW_IMIGRATIONPAYMENTS].[NARRATION1] AS [NARRATION1], 
+    [VW_IMIGRATIONPAYMENTS].[CORELATION] AS [CORELATION], 
+    [VW_IMIGRATIONPAYMENTS].[REGISTERED] AS [REGISTERED], 
+    [VW_IMIGRATIONPAYMENTS].[REGISTER_DATE] AS [REGISTER_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[PAID] AS [PAID], 
+    [VW_IMIGRATIONPAYMENTS].[PAID_DATE] AS [PAID_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[SETTLED] AS [SETTLED], 
+    [VW_IMIGRATIONPAYMENTS].[SETTLED_DATE] AS [SETTLED_DATE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ORDER_ID] AS [MC_ORDER_ID], 
+    [VW_IMIGRATIONPAYMENTS].[MC_MERCHANT] AS [MC_MERCHANT], 
+    [VW_IMIGRATIONPAYMENTS].[MC_CORELATION] AS [MC_CORELATION], 
+    [VW_IMIGRATIONPAYMENTS].[MC_RESULT] AS [MC_RESULT], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SESSION_ID] AS [MC_SESSION_ID], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SESSION_UPDATESTATUS] AS [MC_SESSION_UPDATESTATUS], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SESSION_VERSION] AS [MC_SESSION_VERSION], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DEVICE_BROWSER] AS [MC_DEVICE_BROWSER], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DEVICE_FINGERPRINT] AS [MC_DEVICE_FINGERPRINT], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DEVICE_HOSTNAME] AS [MC_DEVICE_HOSTNAME], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DEVICE_IPADDRESS] AS [MC_DEVICE_IPADDRESS], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DEVICE_MOBILEPHONEMODEL] AS [MC_DEVICE_MOBILEPHONEMODEL], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE] AS [MC_SOURCEOFFUNDS_PROVIDED_CARD_TYPE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER] AS [MC_SOURCEOFFUNDS_PROVIDED_CARD_NUMBER], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD] AS [MC_SOURCEOFFUNDS_PROVIDED_CARD_NAMEONCARD], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER] AS [MC_SOURCEOFFUNDS_PROVIDED_CARD_ISSUER], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_ORDER_ID] AS [MC_TRANSACTION_ORDER_ID], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_ORDER_STATUS] AS [MC_TRANSACTION_ORDER_STATUS], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_RESPONSE_ACQUIRERCODE] AS [MC_TRANSACTION_RESPONSE_ACQUIRERCODE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE] AS [MC_TRANSACTION_RESPONSE_ACQUIRERMASSAGE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_RESPONSE_GATEWAYCODE] AS [MC_TRANSACTION_RESPONSE_GATEWAYCODE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_RESPONSE_RECEIPT] AS [MC_TRANSACTION_RESPONSE_RECEIPT], 
+    [VW_IMIGRATIONPAYMENTS].[MC_TRANSACTION_RESPONSE_TERMINAL] AS [MC_TRANSACTION_RESPONSE_TERMINAL], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ERROR_CAUSE] AS [MC_ERROR_CAUSE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ERROR_EXPLANATION] AS [MC_ERROR_EXPLANATION], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ERROR_FIELD] AS [MC_ERROR_FIELD], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ERROR_SUPPORTCODE] AS [MC_ERROR_SUPPORTCODE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_ERROR_VALIDATIONTYPE] AS [MC_ERROR_VALIDATIONTYPE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_SUCCESS_INDICATOR] AS [MC_SUCCESS_INDICATOR], 
+    [VW_IMIGRATIONPAYMENTS].[RESULT_INDICATOR_PAY] AS [RESULT_INDICATOR_PAY], 
+    [VW_IMIGRATIONPAYMENTS].[BACKUPDATE] AS [BACKUPDATE], 
+    [VW_IMIGRATIONPAYMENTS].[MC_DATA_UNPROCESSED] AS [MC_DATA_UNPROCESSED], 
+    [VW_IMIGRATIONPAYMENTS].[USERID] AS [USERID], 
+    [VW_IMIGRATIONPAYMENTS].[USERNAME] AS [USERNAME], 
+    [VW_IMIGRATIONPAYMENTS].[BRANCHID] AS [BRANCHID], 
+    [VW_IMIGRATIONPAYMENTS].[BRANCHNAME] AS [BRANCHNAME]
+    FROM [dbo].[VW_IMIGRATIONPAYMENTS] AS [VW_IMIGRATIONPAYMENTS]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_RENTAL_CLEARING_TRANSACTION" EntityType="Self.VW_RENTAL_CLEARING_TRANSACTION" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PAYMENTID] AS [PAYMENTID], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[TENANTCODE] AS [TENANTCODE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[BUILDING_NAME] AS [BUILDING_NAME], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[ROOM_NAME] AS [ROOM_NAME], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PHONE] AS [PHONE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PERIOD] AS [PERIOD], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[START_DATE] AS [START_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[END_DATE] AS [END_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PAY_DATE] AS [PAY_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CREDIT_ACC] AS [CREDIT_ACC], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CREDIT_BR] AS [CREDIT_BR], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[DEBIT_ACC] AS [DEBIT_ACC], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CHARGED] AS [CHARGED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[COMM_ACCOUNT] AS [COMM_ACCOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[COMM_AMOUNT] AS [COMM_AMOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[TAX_ACCOUNT] AS [TAX_ACCOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[TAX_AMOUNT] AS [TAX_AMOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[SYSTEM_ACCOUNT] AS [SYSTEM_ACCOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[SYSTEM_AMOUNT] AS [SYSTEM_AMOUNT], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[MAKER] AS [MAKER], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[VERIFIED] AS [VERIFIED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CHECKER] AS [CHECKER], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[AUTHORISED] AS [AUTHORISED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PAYMENT_STATUS] AS [PAYMENT_STATUS], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CHEQUENO] AS [CHEQUENO], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[FLAG_DATE] AS [FLAG_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[FLAGED] AS [FLAGED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[DISHONOURED] AS [DISHONOURED], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[REJECT_CODE] AS [REJECT_CODE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[REJECT_REASON] AS [REJECT_REASON], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PROC_CODE] AS [PROC_CODE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[UTIL_REFERENCE] AS [UTIL_REFERENCE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[PAY_OPTION] AS [PAY_OPTION], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[STATUS] AS [STATUS], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[STATUSDESC] AS [STATUSDESC], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[NARRATION] AS [NARRATION], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[BACKUP_DATE] AS [BACKUP_DATE], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[ROUTENUMBER] AS [ROUTENUMBER], 
+    [VW_RENTAL_CLEARING_TRANSACTION].[BRANCHID] AS [BRANCHID]
+    FROM [dbo].[VW_RENTAL_CLEARING_TRANSACTION] AS [VW_RENTAL_CLEARING_TRANSACTION]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_RENTAL_TRANSACTION_TOAUTHORIZE" EntityType="Self.VW_RENTAL_TRANSACTION_TOAUTHORIZE" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PAYMENTID] AS [PAYMENTID], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[TENANTCODE] AS [TENANTCODE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[BUILDING_NAME] AS [BUILDING_NAME], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[ROOM_NAME] AS [ROOM_NAME], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PHONE] AS [PHONE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PERIOD] AS [PERIOD], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[START_DATE] AS [START_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[END_DATE] AS [END_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PAY_DATE] AS [PAY_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CREDIT_ACC] AS [CREDIT_ACC], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CREDIT_BR] AS [CREDIT_BR], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[DEBIT_ACC] AS [DEBIT_ACC], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CHARGED] AS [CHARGED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[COMM_ACCOUNT] AS [COMM_ACCOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[COMM_AMOUNT] AS [COMM_AMOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[TAX_ACCOUNT] AS [TAX_ACCOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[TAX_AMOUNT] AS [TAX_AMOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[SYSTEM_ACCOUNT] AS [SYSTEM_ACCOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[SYSTEM_AMOUNT] AS [SYSTEM_AMOUNT], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[MAKER] AS [MAKER], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[VERIFIED] AS [VERIFIED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CHECKER] AS [CHECKER], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[AUTHORISED] AS [AUTHORISED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PAYMENT_STATUS] AS [PAYMENT_STATUS], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CHEQUENO] AS [CHEQUENO], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[FLAG_DATE] AS [FLAG_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[FLAGED] AS [FLAGED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[DISHONOURED] AS [DISHONOURED], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[REJECT_CODE] AS [REJECT_CODE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[REJECT_REASON] AS [REJECT_REASON], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PROC_CODE] AS [PROC_CODE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[UTIL_REFERENCE] AS [UTIL_REFERENCE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[PAY_OPTION] AS [PAY_OPTION], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[STATUS] AS [STATUS], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[STATUSDESC] AS [STATUSDESC], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[NARRATION] AS [NARRATION], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[BACKUP_DATE] AS [BACKUP_DATE], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[ROUTENUMBER] AS [ROUTENUMBER], 
+    [VW_RENTAL_TRANSACTION_TOAUTHORIZE].[BRANCHID] AS [BRANCHID]
+    FROM [dbo].[VW_RENTAL_TRANSACTION_TOAUTHORIZE] AS [VW_RENTAL_TRANSACTION_TOAUTHORIZE]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_RENTALPAYMENTS" EntityType="Self.VW_RENTALPAYMENTS" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_RENTALPAYMENTS].[PAYMENTID] AS [PAYMENTID], 
+    [VW_RENTALPAYMENTS].[TENANTCODE] AS [TENANTCODE], 
+    [VW_RENTALPAYMENTS].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_RENTALPAYMENTS].[BUILDING_NAME] AS [BUILDING_NAME], 
+    [VW_RENTALPAYMENTS].[ROOM_NAME] AS [ROOM_NAME], 
+    [VW_RENTALPAYMENTS].[PHONE] AS [PHONE], 
+    [VW_RENTALPAYMENTS].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_RENTALPAYMENTS].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_RENTALPAYMENTS].[PERIOD] AS [PERIOD], 
+    [VW_RENTALPAYMENTS].[START_DATE] AS [START_DATE], 
+    [VW_RENTALPAYMENTS].[END_DATE] AS [END_DATE], 
+    [VW_RENTALPAYMENTS].[PAY_DATE] AS [PAY_DATE], 
+    [VW_RENTALPAYMENTS].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_RENTALPAYMENTS].[CREDIT_ACC] AS [CREDIT_ACC], 
+    [VW_RENTALPAYMENTS].[CREDIT_BR] AS [CREDIT_BR], 
+    [VW_RENTALPAYMENTS].[DEBIT_ACC] AS [DEBIT_ACC], 
+    [VW_RENTALPAYMENTS].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_RENTALPAYMENTS].[CHARGED] AS [CHARGED], 
+    [VW_RENTALPAYMENTS].[COMM_ACCOUNT] AS [COMM_ACCOUNT], 
+    [VW_RENTALPAYMENTS].[COMM_AMOUNT] AS [COMM_AMOUNT], 
+    [VW_RENTALPAYMENTS].[TAX_ACCOUNT] AS [TAX_ACCOUNT], 
+    [VW_RENTALPAYMENTS].[TAX_AMOUNT] AS [TAX_AMOUNT], 
+    [VW_RENTALPAYMENTS].[SYSTEM_ACCOUNT] AS [SYSTEM_ACCOUNT], 
+    [VW_RENTALPAYMENTS].[SYSTEM_AMOUNT] AS [SYSTEM_AMOUNT], 
+    [VW_RENTALPAYMENTS].[MAKER] AS [MAKER], 
+    [VW_RENTALPAYMENTS].[VERIFIED] AS [VERIFIED], 
+    [VW_RENTALPAYMENTS].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_RENTALPAYMENTS].[CHECKER] AS [CHECKER], 
+    [VW_RENTALPAYMENTS].[AUTHORISED] AS [AUTHORISED], 
+    [VW_RENTALPAYMENTS].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_RENTALPAYMENTS].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_RENTALPAYMENTS].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_RENTALPAYMENTS].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_RENTALPAYMENTS].[CHEQUENO] AS [CHEQUENO], 
+    [VW_RENTALPAYMENTS].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_RENTALPAYMENTS].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_RENTALPAYMENTS].[FLAG_DATE] AS [FLAG_DATE], 
+    [VW_RENTALPAYMENTS].[FLAGED] AS [FLAGED], 
+    [VW_RENTALPAYMENTS].[DISHONOURED] AS [DISHONOURED], 
+    [VW_RENTALPAYMENTS].[REJECT_CODE] AS [REJECT_CODE], 
+    [VW_RENTALPAYMENTS].[REJECT_REASON] AS [REJECT_REASON], 
+    [VW_RENTALPAYMENTS].[PROC_CODE] AS [PROC_CODE], 
+    [VW_RENTALPAYMENTS].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_RENTALPAYMENTS].[UTIL_REFERENCE] AS [UTIL_REFERENCE], 
+    [VW_RENTALPAYMENTS].[PAY_OPTION] AS [PAY_OPTION], 
+    [VW_RENTALPAYMENTS].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [VW_RENTALPAYMENTS].[STATUS] AS [STATUS], 
+    [VW_RENTALPAYMENTS].[STATUSDESC] AS [STATUSDESC], 
+    [VW_RENTALPAYMENTS].[BACKUP_DATE] AS [BACKUP_DATE], 
+    [VW_RENTALPAYMENTS].[ROUTENUMBER] AS [ROUTENUMBER], 
+    [VW_RENTALPAYMENTS].[USERNAME] AS [USERNAME], 
+    [VW_RENTALPAYMENTS].[BRANCHID] AS [BRANCHID], 
+    [VW_RENTALPAYMENTS].[BRANCHCODE] AS [BRANCHCODE], 
+    [VW_RENTALPAYMENTS].[SOLID] AS [SOLID], 
+    [VW_RENTALPAYMENTS].[BRANCHNAME] AS [BRANCHNAME], 
+    [VW_RENTALPAYMENTS].[BOUCODE] AS [BOUCODE]
+    FROM [dbo].[VW_RENTALPAYMENTS] AS [VW_RENTALPAYMENTS]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_URA_CLEARING_TRANSACTION" EntityType="Self.VW_URA_CLEARING_TRANSACTION" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_URA_CLEARING_TRANSACTION].[PAYMENTID] AS [PAYMENTID], 
+    [VW_URA_CLEARING_TRANSACTION].[PRN] AS [PRN], 
+    [VW_URA_CLEARING_TRANSACTION].[CUSTOMER_REF] AS [CUSTOMER_REF], 
+    [VW_URA_CLEARING_TRANSACTION].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_URA_CLEARING_TRANSACTION].[PHONE] AS [PHONE], 
+    [VW_URA_CLEARING_TRANSACTION].[PRDATE] AS [PRDATE], 
+    [VW_URA_CLEARING_TRANSACTION].[EXPIRE_DATE] AS [EXPIRE_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_URA_CLEARING_TRANSACTION].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_URA_CLEARING_TRANSACTION].[PAY_DATE] AS [PAY_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_BR] AS [CREDIT_BR], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_ACC] AS [CREDIT_ACC], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_CUR] AS [CREDIT_CUR], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_RT] AS [CREDIT_RT], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_AMOUNT] AS [CREDIT_AMOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_ACC] AS [DEBIT_ACC], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_CUR] AS [DEBIT_CUR], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_RT] AS [DEBIT_RT], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_AMOUNT] AS [DEBIT_AMOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[COMM_ACCOUNT] AS [COMM_ACCOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[COMM_BR] AS [COMM_BR], 
+    [VW_URA_CLEARING_TRANSACTION].[COMM_AMOUNT] AS [COMM_AMOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[CHARGED] AS [CHARGED], 
+    [VW_URA_CLEARING_TRANSACTION].[TAX_AMOUNT] AS [TAX_AMOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[TAX_ACCOUNT] AS [TAX_ACCOUNT], 
+    [VW_URA_CLEARING_TRANSACTION].[MAKER] AS [MAKER], 
+    [VW_URA_CLEARING_TRANSACTION].[VERIFIED] AS [VERIFIED], 
+    [VW_URA_CLEARING_TRANSACTION].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[CHECKER] AS [CHECKER], 
+    [VW_URA_CLEARING_TRANSACTION].[AUTHORISED] AS [AUTHORISED], 
+    [VW_URA_CLEARING_TRANSACTION].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_URA_CLEARING_TRANSACTION].[UTILITY_STATUS] AS [UTILITY_STATUS], 
+    [VW_URA_CLEARING_TRANSACTION].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_URA_CLEARING_TRANSACTION].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_URA_CLEARING_TRANSACTION].[IS_DEBITED] AS [IS_DEBITED], 
+    [VW_URA_CLEARING_TRANSACTION].[DEBIT_NOTIFIED] AS [DEBIT_NOTIFIED], 
+    [VW_URA_CLEARING_TRANSACTION].[CHEQUENO] AS [CHEQUENO], 
+    [VW_URA_CLEARING_TRANSACTION].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_URA_CLEARING_TRANSACTION].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_URA_CLEARING_TRANSACTION].[FLAG_DATE] AS [FLAG_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[FLAGED] AS [FLAGED], 
+    [VW_URA_CLEARING_TRANSACTION].[DISHONOURED] AS [DISHONOURED], 
+    [VW_URA_CLEARING_TRANSACTION].[REJECT_CODE] AS [REJECT_CODE], 
+    [VW_URA_CLEARING_TRANSACTION].[REJECT_REASON] AS [REJECT_REASON], 
+    [VW_URA_CLEARING_TRANSACTION].[PROC_CODE] AS [PROC_CODE], 
+    [VW_URA_CLEARING_TRANSACTION].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_URA_CLEARING_TRANSACTION].[UTIL_REFERENCE] AS [UTIL_REFERENCE], 
+    [VW_URA_CLEARING_TRANSACTION].[PAY_OPTION] AS [PAY_OPTION], 
+    [VW_URA_CLEARING_TRANSACTION].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [VW_URA_CLEARING_TRANSACTION].[OFFLINE] AS [OFFLINE], 
+    [VW_URA_CLEARING_TRANSACTION].[PAYMENTTYPE] AS [PAYMENTTYPE], 
+    [VW_URA_CLEARING_TRANSACTION].[PAYMENTCODE] AS [PAYMENTCODE], 
+    [VW_URA_CLEARING_TRANSACTION].[AREA] AS [AREA], 
+    [VW_URA_CLEARING_TRANSACTION].[STATUS] AS [STATUS], 
+    [VW_URA_CLEARING_TRANSACTION].[STATUSDESC] AS [STATUSDESC], 
+    [VW_URA_CLEARING_TRANSACTION].[BACKUP_DATE] AS [BACKUP_DATE], 
+    [VW_URA_CLEARING_TRANSACTION].[ROUTENUMBER] AS [ROUTENUMBER]
+    FROM [dbo].[VW_URA_CLEARING_TRANSACTION] AS [VW_URA_CLEARING_TRANSACTION]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_URA_TRANSACTION_TOAUTHORIZE" EntityType="Self.VW_URA_TRANSACTION_TOAUTHORIZE" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PAYMENTID] AS [PAYMENTID], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PRN] AS [PRN], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CUSTOMER_REF] AS [CUSTOMER_REF], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PHONE] AS [PHONE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PRDATE] AS [PRDATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[EXPIRE_DATE] AS [EXPIRE_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PAY_DATE] AS [PAY_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_BR] AS [CREDIT_BR], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_ACC] AS [CREDIT_ACC], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_CUR] AS [CREDIT_CUR], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_RT] AS [CREDIT_RT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_AMOUNT] AS [CREDIT_AMOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_ACC] AS [DEBIT_ACC], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_CUR] AS [DEBIT_CUR], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_RT] AS [DEBIT_RT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_AMOUNT] AS [DEBIT_AMOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[COMM_ACCOUNT] AS [COMM_ACCOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[COMM_BR] AS [COMM_BR], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[COMM_AMOUNT] AS [COMM_AMOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CHARGED] AS [CHARGED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[TAX_AMOUNT] AS [TAX_AMOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[TAX_ACCOUNT] AS [TAX_ACCOUNT], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[MAKER] AS [MAKER], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[VERIFIED] AS [VERIFIED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[VERIFY_DATE] AS [VERIFY_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CHECKER] AS [CHECKER], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[AUTHORISED] AS [AUTHORISED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[AUTHORISE_DATE] AS [AUTHORISE_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[BANK_STATUS] AS [BANK_STATUS], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[UTILITY_STATUS] AS [UTILITY_STATUS], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[IS_CREDITED] AS [IS_CREDITED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CREDIT_NOTIFIED] AS [CREDIT_NOTIFIED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[IS_DEBITED] AS [IS_DEBITED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DEBIT_NOTIFIED] AS [DEBIT_NOTIFIED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CHEQUENO] AS [CHEQUENO], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[FLAG_DATE] AS [FLAG_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[FLAGED] AS [FLAGED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[DISHONOURED] AS [DISHONOURED], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[REJECT_CODE] AS [REJECT_CODE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[REJECT_REASON] AS [REJECT_REASON], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PROC_CODE] AS [PROC_CODE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[UTIL_REFERENCE] AS [UTIL_REFERENCE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PAY_OPTION] AS [PAY_OPTION], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[CUSTOMER_TYPE] AS [CUSTOMER_TYPE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[OFFLINE] AS [OFFLINE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PAYMENTTYPE] AS [PAYMENTTYPE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[PAYMENTCODE] AS [PAYMENTCODE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[AREA] AS [AREA], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[STATUS] AS [STATUS], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[STATUSDESC] AS [STATUSDESC], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[BACKUP_DATE] AS [BACKUP_DATE], 
+    [VW_URA_TRANSACTION_TOAUTHORIZE].[ROUTENUMBER] AS [ROUTENUMBER]
+    FROM [dbo].[VW_URA_TRANSACTION_TOAUTHORIZE] AS [VW_URA_TRANSACTION_TOAUTHORIZE]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="VW_URAPAYMENTS" EntityType="Self.VW_URAPAYMENTS" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [VW_URAPAYMENTS].[PAYMENTID] AS [PAYMENTID], 
+    [VW_URAPAYMENTS].[PRN] AS [PRN], 
+    [VW_URAPAYMENTS].[CUSTOMER_REF] AS [CUSTOMER_REF], 
+    [VW_URAPAYMENTS].[CUSTOMER_NAME] AS [CUSTOMER_NAME], 
+    [VW_URAPAYMENTS].[PHONE] AS [PHONE], 
+    [VW_URAPAYMENTS].[PRDATE] AS [PRDATE], 
+    [VW_URAPAYMENTS].[EXPIRE_DATE] AS [EXPIRE_DATE], 
+    [VW_URAPAYMENTS].[AMOUNT_DUE] AS [AMOUNT_DUE], 
+    [VW_URAPAYMENTS].[AMOUNT_PAID] AS [AMOUNT_PAID], 
+    [VW_URAPAYMENTS].[PAY_DATE] AS [PAY_DATE], 
+    [VW_URAPAYMENTS].[VALUE_DATE] AS [VALUE_DATE], 
+    [VW_URAPAYMENTS].[CHEQUENO] AS [CHEQUENO], 
+    [VW_URAPAYMENTS].[CHQ_BANK] AS [CHQ_BANK], 
+    [VW_URAPAYMENTS].[CHQ_BRANCH] AS [CHQ_BRANCH], 
+    [VW_URAPAYMENTS].[BANK_REFERENCE] AS [BANK_REFERENCE], 
+    [VW_URAPAYMENTS].[STATUS] AS [STATUS], 
+    [VW_URAPAYMENTS].[STATUSDESC] AS [STATUSDESC], 
+    [VW_URAPAYMENTS].[DEBIT_BR] AS [DEBIT_BR], 
+    [VW_URAPAYMENTS].[MAKER] AS [MAKER]
+    FROM [dbo].[VW_URAPAYMENTS] AS [VW_URAPAYMENTS]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_ACCESSRIGHT_MENU" Association="Self.FK_ACCESSRIGHT_MENU">
+      <End Role="MENU" EntitySet="MENU" />
+      <End Role="ACCESSRIGHT" EntitySet="ACCESSRIGHT" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AUDITTRAIL_STATUS" Association="Self.FK_AUDITTRAIL_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="AUDITTRAIL" EntitySet="AUDITTRAIL" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AUDITTRAIL_USER" Association="Self.FK_AUDITTRAIL_USER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="AUDITTRAIL" EntitySet="AUDITTRAIL" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BANK_STATUS" Association="Self.FK_BANK_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="BANK" EntitySet="BANK" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BRANCH_BANK" Association="Self.FK_BRANCH_BANK">
+      <End Role="BANK" EntitySet="BANK" />
+      <End Role="BRANCH" EntitySet="BRANCH" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BRANCH_DCICENTRYPOINTS" Association="Self.FK_BRANCH_DCICENTRYPOINTS">
+      <End Role="BRANCH" EntitySet="BRANCH" />
+      <End Role="DCICENTRYPOINTS" EntitySet="DCICENTRYPOINTS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_BRANCH_STATUS" Association="Self.FK_BRANCH_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="BRANCH" EntitySet="BRANCH" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CONTRACT_CURRENCY" Association="Self.FK_CONTRACT_CURRENCY">
+      <End Role="CURRENCY" EntitySet="CURRENCY" />
+      <End Role="CONTRACT" EntitySet="CONTRACT" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CONTRACT_UTILITY" Association="Self.FK_CONTRACT_UTILITY">
+      <End Role="UTILITY" EntitySet="UTILITY" />
+      <End Role="CONTRACT" EntitySet="CONTRACT" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HOLIDAY_CHECKER" Association="Self.FK_HOLIDAY_CHECKER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="HOLIDAY" EntitySet="HOLIDAY" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HOLIDAY_MAKER" Association="Self.FK_HOLIDAY_MAKER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="HOLIDAY" EntitySet="HOLIDAY" />
+    </AssociationSet>
+    <AssociationSet Name="FK_HOLIDAY_STATUS" Association="Self.FK_HOLIDAY_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="HOLIDAY" EntitySet="HOLIDAY" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MAKERCHECKER_CHECKER" Association="Self.FK_MAKERCHECKER_CHECKER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="MAKERCHECKER" EntitySet="MAKERCHECKER" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MAKERCHECKER_MAKER" Association="Self.FK_MAKERCHECKER_MAKER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="MAKERCHECKER" EntitySet="MAKERCHECKER" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MAKERCHECKER_STATUS" Association="Self.FK_MAKERCHECKER_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="MAKERCHECKER" EntitySet="MAKERCHECKER" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MENU_MENUCATEGORY" Association="Self.FK_MENU_MENUCATEGORY">
+      <End Role="MENUCATEGORY" EntitySet="MENUCATEGORY" />
+      <End Role="MENU" EntitySet="MENU" />
+    </AssociationSet>
+    <AssociationSet Name="FK_MENU_STATUS" Association="Self.FK_MENU_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="MENU" EntitySet="MENU" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PASSWORDLIST_USERID" Association="Self.FK_PASSWORDLIST_USERID">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="PASSWORDLIST" EntitySet="PASSWORDLIST" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PROFILE_STATUS" Association="Self.FK_PROFILE_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="PROFILE" EntitySet="PROFILE" />
+    </AssociationSet>
+    <AssociationSet Name="FK_RENTALPAYMENTS_USER" Association="Self.FK_RENTALPAYMENTS_USER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="RENTALPAYMENTS" EntitySet="RENTALPAYMENTS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SECURITYPARAM_STATUS" Association="Self.FK_SECURITYPARAM_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="SECURITYPARAM" EntitySet="SECURITYPARAM" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SYSCONGFIG_STATUS" Association="Self.FK_SYSCONGFIG_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="SYSCONGFIG" EntitySet="SYSCONGFIG" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TELLERLIMITS_CURRENCY" Association="Self.FK_TELLERLIMITS_CURRENCY">
+      <End Role="CURRENCY" EntitySet="CURRENCY" />
+      <End Role="TELLERLIMITS" EntitySet="TELLERLIMITS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TELLERLIMITS_USER" Association="Self.FK_TELLERLIMITS_USER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="TELLERLIMITS" EntitySet="TELLERLIMITS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UPLOADPARAM_BRANCH" Association="Self.FK_UPLOADPARAM_BRANCH">
+      <End Role="BRANCH" EntitySet="BRANCH" />
+      <End Role="UPLOADPARAM" EntitySet="UPLOADPARAM" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UPLOADPARAM_CURRENCY" Association="Self.FK_UPLOADPARAM_CURRENCY">
+      <End Role="CURRENCY" EntitySet="CURRENCY" />
+      <End Role="UPLOADPARAM" EntitySet="UPLOADPARAM" />
+    </AssociationSet>
+    <AssociationSet Name="FK_URAPAYMENTS_USER" Association="Self.FK_URAPAYMENTS_USER">
+      <End Role="USER" EntitySet="USER" />
+      <End Role="URAPAYMENTS" EntitySet="URAPAYMENTS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_USER_BRANCH" Association="Self.FK_USER_BRANCH">
+      <End Role="BRANCH" EntitySet="BRANCH" />
+      <End Role="USER" EntitySet="USER" />
+    </AssociationSet>
+    <AssociationSet Name="FK_USER_PROFILE" Association="Self.FK_USER_PROFILE">
+      <End Role="PROFILE" EntitySet="PROFILE" />
+      <End Role="USER" EntitySet="USER" />
+    </AssociationSet>
+    <AssociationSet Name="FK_USER_STATUS" Association="Self.FK_USER_STATUS">
+      <End Role="STATUS" EntitySet="STATUS" />
+      <End Role="USER" EntitySet="USER" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

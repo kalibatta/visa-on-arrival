@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1858180a-1c5d-467e-b65b-ac0795bfe435" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:9090/PassportReaderService?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PassportReaderService.wsdl" MetadataType="Wsdl" ID="42420460-288c-45be-9b81-5af4c38ab809" SourceId="1" SourceUrl="http://localhost:9090/PassportReaderService?wsdl" />
+    <MetadataFile FileName="PassportReaderService.xsd" MetadataType="Schema" ID="931cb368-0755-4975-8239-b8d2500b7d51" SourceId="1" SourceUrl="http://localhost:9090/PassportReaderService?xsd=xsd0" />
+    <MetadataFile FileName="PassportReaderService1.xsd" MetadataType="Schema" ID="4aa17873-d692-4a58-bb8f-8a6a9abde88e" SourceId="1" SourceUrl="http://localhost:9090/PassportReaderService?xsd=xsd2" />
+    <MetadataFile FileName="PassportReaderService2.xsd" MetadataType="Schema" ID="4121674e-afb4-4f0f-95a3-ef07153a4061" SourceId="1" SourceUrl="http://localhost:9090/PassportReaderService?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

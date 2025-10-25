@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/URAPaymentGateway.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/URAPaymentGateway.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="TaxDetailContract.TaxDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NTRAmount" type="xs:int" />
+      <xs:element minOccurs="0" name="NTRTaxHead" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NTRTaxHeadDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TaxDetailContract.TaxDetail" nillable="true" type="tns:TaxDetailContract.TaxDetail" />
+  <xs:complexType name="ArrayOfGetAssessmentDataContract.GetNTRAssessment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetAssessmentDataContract.GetNTRAssessment" nillable="true" type="tns:GetAssessmentDataContract.GetNTRAssessment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetAssessmentDataContract.GetNTRAssessment" nillable="true" type="tns:ArrayOfGetAssessmentDataContract.GetNTRAssessment" />
+  <xs:complexType name="GetAssessmentDataContract.GetNTRAssessment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalFees" type="xs:decimal" />
+      <xs:element minOccurs="0" name="GrossAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NTRTaxHeadCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoForms" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetAssessmentDataContract.GetNTRAssessment" nillable="true" type="tns:GetAssessmentDataContract.GetNTRAssessment" />
+  <xs:complexType name="ArrayOfAssessmentDataContract.NTRAssessment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AssessmentDataContract.NTRAssessment" nillable="true" type="tns:AssessmentDataContract.NTRAssessment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAssessmentDataContract.NTRAssessment" nillable="true" type="tns:ArrayOfAssessmentDataContract.NTRAssessment" />
+  <xs:complexType name="AssessmentDataContract.NTRAssessment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="NTRAmount" type="xs:int" />
+      <xs:element minOccurs="0" name="NTRTaxHead" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NTRTaxHeadDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AssessmentDataContract.NTRAssessment" nillable="true" type="tns:AssessmentDataContract.NTRAssessment" />
+  <xs:complexType name="StampDutyStatusContract.StampDutyTinStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxpayerName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StampDutyStatusContract.StampDutyTinStatus" nillable="true" type="tns:StampDutyStatusContract.StampDutyTinStatus" />
+  <xs:complexType name="PRNStatusDataContract.PRNStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AmountPaid" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DatePaid" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DistrictName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FeesPerUnit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InstrumentID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LandlineNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MDAName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MaxUnit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MinUnit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MobileNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoOfUnits" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentBank" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentExpiryDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentMode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RealizationDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReferenceNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SearchCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubcountyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxHeadCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxHeadName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VillageName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PRNStatusDataContract.PRNStatus" nillable="true" type="tns:PRNStatusDataContract.PRNStatus" />
+  <xs:complexType name="PmtRegistrationDataContract.PaymentRegistration">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdditionalFees" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="AssessmentDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="BuildingName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContactNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="County" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="District" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDays" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ForeignCurrencyCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GrossAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="LocalCouncil" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MobileNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NoOfForms" type="xs:int" />
+      <xs:element minOccurs="0" name="Parish" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentBankCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentMode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PlotNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReferenceNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SRCSystem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Street" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubCounty" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxHead" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerBankCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxSubHead" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TraceCentre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Village" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PmtRegistrationDataContract.PaymentRegistration" nillable="true" type="tns:PmtRegistrationDataContract.PaymentRegistration" />
+  <xs:complexType name="PaymentRegistrationDetailDataContract.PaymentRegistrationDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SearchCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PaymentRegistrationDetailDataContract.PaymentRegistrationDetail" nillable="true" type="tns:PaymentRegistrationDetailDataContract.PaymentRegistrationDetail" />
+  <xs:complexType name="EPSPRNRequestDataContract.EPSPRNRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AssessmentDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EtaxHeadCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MvRegNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OffenceAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SurchargeAmount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxHeadName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TicketNo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EPSPRNRequestDataContract.EPSPRNRequest" nillable="true" type="tns:EPSPRNRequestDataContract.EPSPRNRequest" />
+  <xs:complexType name="EPSPRNResponseDataContract.EPSPRNResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SearchCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TicketNo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EPSPRNResponseDataContract.EPSPRNResponse" nillable="true" type="tns:EPSPRNResponseDataContract.EPSPRNResponse" />
+  <xs:complexType name="BankAccountDetailsContract.BankAccountDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BankCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BankName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BankAccountDetailsContract.BankAccountDetails" nillable="true" type="tns:BankAccountDetailsContract.BankAccountDetails" />
+  <xs:complexType name="ClientRegistration">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContactNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="County" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="District" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsCustomsAgent" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsLicenseValid" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicenseNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MobileNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RegistrationStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubCounty" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelephoneNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TypeofUser" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Village" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ClientRegistration" nillable="true" type="tns:ClientRegistration" />
+  <xs:complexType name="TaxClearanceStatusDataContract.TaxClearanceStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddresseesParticulars" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CertificateIssueDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CertificateReferenceNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PurposeOfTCC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TIN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPeriodFrom" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPeriodTo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxpayerBusinessName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxpayersLegalName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransactionReferenceNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TaxClearanceStatusDataContract.TaxClearanceStatus" nillable="true" type="tns:TaxClearanceStatusDataContract.TaxClearanceStatus" />
+  <xs:complexType name="TaxCodeDataContract.TaxCodeData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxHeadName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TaxCodeDataContract.TaxCodeData" nillable="true" type="tns:TaxCodeDataContract.TaxCodeData" />
+  <xs:complexType name="StampDutyDataContract.StampDutyData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StampPaperBarCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StampDutyDataContract.StampDutyData" nillable="true" type="tns:StampDutyDataContract.StampDutyData" />
+  <xs:complexType name="AddressDataContract.AddressData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BuildingName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DistrictName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParishName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PlotNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StreetAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubCountryName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxPayerName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TinNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TownName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TradeCentre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VillageName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddressDataContract.AddressData" nillable="true" type="tns:AddressDataContract.AddressData" />
+</xs:schema>
